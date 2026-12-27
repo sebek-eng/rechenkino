@@ -3,461 +3,427 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Rechenkino</title>
-<meta name="claude:search" content="Webseite für einen Konverter, der Videos in eine Datei für den Taschenrechner TI-Nspire CX II verwandelt. Ein gezeichneter Rechner spielt Beispielvideos ab, man vergleicht die Bildqualität der Preisstufen und wandelt eigene Videos direkt im Browser um. Dunkles Graphit wie das Rechnergehäuse, mit Preisstufen von gratis bis 20 Euro, Funktionen, Anleitung und häufigen Fragen.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<title>Rechenkino: Videos auf dem TI-Nspire CX II</title>
+<meta name="description" content="Wandle eigene Videos im Browser in eine Datei für den TI-Nspire CX II um und blättere am Rechner mit den Pfeiltasten durch. Gratis bis 5 Sekunden pro Video, ohne Anmeldung.">
+<meta name="claude:search" content="Webseite für einen Konverter, der Videos in eine Datei für den Taschenrechner TI-Nspire CX II verwandelt. Ein gezeichneter Rechner spielt Beispielvideos ab, darunter Konverter, Farbvergleich und Preisstufen von gratis bis 20 Euro als Filmstreifen. Farben vom echten Gerät: rotes Gehäuse, schwarze Front, helle Tasten.">
+<meta name="theme-color" content="#121314">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Rechenkino: Videos auf dem TI-Nspire CX II">
+<meta property="og:description" content="Eigene Videos im Browser umwandeln und am Rechner mit den Pfeiltasten durchblättern.">
+<meta property="og:url" content="https://sebek-eng.github.io/rechenkino/">
+<meta property="og:image" content="https://sebek-eng.github.io/rechenkino/og.jpg">
+<meta property="og:locale" content="de_AT">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Crect width='30' height='30' rx='5' fill='%23c8231d'/%3E%3Cpath fill='%23fff' d='M10 7h4v4h4v2h4v4h-4v2h-4v4h-4z'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/barlow-condensed-800.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:dark;
- --bg:#0d0f11;--panel:#15181b;--raise:#1c2024;--line:#2a2f35;--ink:#eef0f2;--mute:#a0a8b1;
- --key:#2c3137;--keyhi:#3a4047;--light:#dde1e5;--acc:#ff5145;--acc2:#c8231d;--red:#d42a24;--lcd:#f3f5f6;
- --glow:67,166,255;--r:18px}
+@font-face{font-family:Barlow Condensed;font-weight:800;src:url(fonts/barlow-condensed-800.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Archivo;font-weight:400;src:url(fonts/archivo-regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Archivo;font-weight:600;src:url(fonts/archivo-semibold.woff) format("woff");font-display:swap}
+
+/* Farben vom Geraet: Gehaeuse rot, Front schwarz, Zifferntasten hell, Display weiss */
+:root{--rot:#b81d17;--rot-dunkel:#7d110d;--front:#121314;--front2:#212326;--taste:#e6e8ea;--lcd:#fff;--leiste:#d3d7db;
+ --text:#17191b;--leise:#4b5158;--fokus:#17191b;--titel:"Barlow Condensed","Arial Narrow",sans-serif;--rand:max(16px,4vw)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3,.num{font-family:Archivo,system-ui,sans-serif;letter-spacing:-.01em}
-h1{font-size:clamp(40px,6.2vw,76px);line-height:.98;margin:0;font-weight:900}
-h2{font-size:clamp(32px,4.4vw,52px);line-height:1.04;margin:0 0 14px;font-weight:800}
-h3{font-size:20px;line-height:1.2;margin:0 0 6px;font-weight:700}
-p{margin:0}
-a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
-.band{padding-block:clamp(64px,9vw,128px)}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:56ch}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:14px;border:0;
- font:700 17px Archivo,sans-serif;cursor:pointer;text-decoration:none;transition:transform .15s,background .15s,box-shadow .15s}
-.btn.p{background:var(--acc);color:#1c0504;box-shadow:0 4px 0 var(--acc2)}
-.btn.p:hover{background:#ff7066}.btn.p:active{transform:translateY(3px);box-shadow:0 1px 0 var(--acc2)}
-.btn.s{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
-.btn.s:hover{box-shadow:inset 0 0 0 2px var(--mute)}
-.btn:disabled{opacity:.4;cursor:default;transform:none}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-kbd{display:inline-block;min-width:26px;text-align:center;background:var(--light);color:#111;border-radius:6px;padding:0 6px;font:700 13px/22px Archivo,sans-serif;box-shadow:0 2px 0 #8e959c}
+html{scroll-behavior:smooth;scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--taste);color:var(--text);font:17px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0;padding:0;border:0}
+h1,h2{font-family:var(--titel);font-weight:800;text-wrap:balance}
+h1{font-size:clamp(60px,9.4vw,136px);line-height:.86;letter-spacing:-.015em}
+h2{font-size:clamp(44px,5.6vw,80px);line-height:.92;letter-spacing:-.01em}
+h3{font-size:19px;font-weight:600;line-height:1.3}
+a{color:inherit;text-underline-offset:3px}
+button,select,input{font:inherit;color:inherit;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:3px}
+.wrap{max-width:calc(1200px + 2*var(--rand));margin:0 auto;padding:0 var(--rand)}
+section{padding-block:clamp(72px,9vw,136px)}
+.lead{max-width:58ch;margin-top:18px;color:var(--leise);text-wrap:pretty}
+.weiss{background:var(--lcd)}
+.front{background:var(--front);color:#f1f2f3;--leise:#b3b9bf;--fokus:#fff}
+[hidden]{display:none!important}
 
-/* Navigation */
-nav{position:sticky;top:0;z-index:20;background:#0d0f11ee;border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{display:flex;align-items:center;gap:10px;font:900 21px Archivo,sans-serif;text-decoration:none}
-.logo svg{width:30px;height:30px}
-.links{display:flex;gap:4px;margin-left:auto}
-.links a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 12px;border-radius:10px}
-.links a:hover{color:var(--ink);background:var(--raise)}
-nav .btn{min-height:44px;padding:0 18px;font-size:15px}
-@media(max-width:860px){.links{display:none}nav .btn{margin-left:auto}}
+/* Knoepfe sind Rechnertasten */
+.taste{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:6px 22px;border:0;border-radius:7px;cursor:pointer;
+ background:#26282b;color:#fff;font-weight:600;text-decoration:none;text-align:center;box-shadow:0 4px 0 #050506;transition:transform .08s,box-shadow .08s,background-color .15s}
+.taste:hover{background:#3a3d41}
+.taste:active{transform:translateY(3px);box-shadow:0 1px 0 #050506}
+.taste.hell{background:#f4f5f6;color:#17191b;box-shadow:0 4px 0 #8b9299}
+.taste.hell:hover{background:#fff}
+.taste.hell:active{box-shadow:0 1px 0 #8b9299}
+.taste.rot{background:#c8231d;box-shadow:0 4px 0 var(--rot-dunkel)}
+.taste.rot:hover{background:#d42a24}
+.taste.rot:active{box-shadow:0 1px 0 var(--rot-dunkel)}
+.taste:disabled{background:#3a3d41;color:#a6acb2;box-shadow:none;cursor:default;transform:none}
+kbd{display:inline-block;min-width:26px;padding:0 7px;border-radius:5px;background:#26282b;color:#fff;font:600 13px/24px Archivo,sans-serif;text-align:center;box-shadow:0 2px 0 #050506}
+.front kbd,.hero kbd{background:#f4f5f6;color:#17191b;box-shadow:0 2px 0 #8b9299}
 
-/* Hero */
-.hero{position:relative;overflow:hidden;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
-#field{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
-.amb{position:absolute;left:62%;top:46%;width:760px;height:760px;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,rgba(var(--glow),.34),rgba(var(--glow),.08) 45%,transparent 68%);transition:background .6s;pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,64px);align-items:center}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.amb{left:50%;top:70%}}
-.hero .lead{margin:22px 0 30px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:40px;max-width:540px}
-.facts div{border-left:2px solid var(--line);padding-left:12px}
-.facts b{display:block;font:800 clamp(19px,5vw,26px) Archivo,sans-serif}
-.facts span{font-size:14px;color:var(--mute)}
-.stage{perspective:1400px;display:flex;justify-content:center}
-.now{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:18px;color:var(--mute);font-size:15px;min-height:24px}
-.now b{color:var(--ink)}
-.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:2px;background:var(--line);transition:background .3s}.dots i.on{background:var(--acc)}
+nav{position:sticky;top:0;z-index:20;background:var(--front);color:#fff;--fokus:#fff}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.logo{display:flex;align-items:center;min-height:44px;min-width:44px;gap:10px;font:800 26px/1 var(--titel);text-decoration:none}
+.logo svg{width:28px;height:28px;flex:none}
+.links{display:flex;gap:4px}
+.links a{display:grid;place-items:center;min-height:44px;padding:0 12px;font-size:16px;text-decoration:none}
+.links a:hover{text-decoration:underline}
+@media(max-width:560px){.logo span{display:none}.links a{padding:0 8px;font-size:15px}}
 
-/* Rechner */
-.calc{--w:400px;width:min(var(--w),100%);border-radius:28px 28px 34px 34px;padding:14px 16px 20px;position:relative;
- background:linear-gradient(170deg,#1f2124 0%,#111214 40%,#08090a 100%);border:7px solid var(--red);
- box-shadow:0 1px 0 #ffffff1f inset,0 0 0 1px #6d100c,0 2px 0 1px #ff6b5f55 inset,0 40px 80px -20px #000c;transform-style:preserve-3d;outline:none}
-.calc:focus-visible{box-shadow:0 0 0 3px #fff,0 40px 80px -20px #000c}
-.calc.tilt{transition:transform .25s ease-out}
+/* Oben: das rote Gehaeuse. Das Mosaik ist das laufende Video in groben Pixeln. */
+.hero{position:relative;z-index:1;background:var(--rot);color:#fff;--fokus:#fff}
+#field{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(24px,5vw,80px);align-items:center;padding-top:clamp(36px,5vw,64px)}
+.hero .lead{color:#fff;font-size:clamp(18px,1.6vw,21px);max-width:40ch;margin:26px 0 30px}
+.los{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.los .taste{min-height:56px;padding:6px 28px;font-size:19px}
+.los>a:not(.taste){padding:10px 0}
+.now{margin-top:34px;font-size:16px}
+.stage{margin-bottom:-88px}
+#beispiele{padding-top:clamp(136px,13vw,184px)}
+@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{display:flex;justify-content:center}}
+
+/* Der Rechner */
+.calc{--w:440px;width:min(var(--w),100%);border-radius:30px 30px 36px 36px;padding:14px 17px 22px;position:relative;
+ background:linear-gradient(170deg,#1f2124 0%,#111214 40%,#08090a 100%);border:8px solid #d42a24;color:#f3f4f5;
+ box-shadow:0 1px 0 #ffffff1f inset,0 0 0 1px #6d100c,0 2px 0 1px #ff6b5f55 inset,0 30px 50px -18px #0009}
+.calc:focus-visible{outline:4px solid #fff;outline-offset:2px;box-shadow:0 0 0 8px #17191b}
 .bezel{background:linear-gradient(180deg,#26282b,#16181a);border-radius:12px;padding:12px;box-shadow:inset 0 1px 0 #ffffff1a,inset 0 0 0 1px #000}
 .lcd{position:relative;background:#000;border-radius:4px;overflow:hidden;aspect-ratio:320/240;display:flex;flex-direction:column}
 .lcd::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#ffffff1a 0%,#ffffff06 32%,transparent 33%);pointer-events:none}
-.tabbar{flex:0 0 11.67%;background:linear-gradient(#f7f8f9,#dfe3e7);display:flex;align-items:center;gap:6%;padding:0 3%;color:#1b1f24;font:600 clamp(7px,2.1vw,9.5px) "IBM Plex Sans",sans-serif;white-space:nowrap}
+.tabbar{flex:0 0 11.67%;background:linear-gradient(#f7f8f9,#dfe3e7);display:flex;align-items:center;gap:6%;padding:0 3%;color:#1b1f24;font-size:10px;font-weight:600;white-space:nowrap}
 .tabbar .t1{background:#fff;border:1px solid #9aa3ac;border-bottom:0;border-radius:3px 3px 0 0;padding:1px 5px;align-self:flex-end}
 .tabbar .bat{margin-left:auto;display:flex;align-items:center;gap:4px}
 .tabbar .bat i{width:16px;height:8px;border:1px solid #333;border-radius:2px;background:linear-gradient(90deg,#3aa04a 72%,transparent 72%)}
 .lcd canvas{flex:1;width:100%;min-height:0;display:block;image-rendering:pixelated;background:#000}
 .lcd.boot canvas{animation:boot .7s ease-out}
 @keyframes boot{0%{filter:brightness(3) contrast(.4);transform:scaleY(.02)}40%{transform:scaleY(1);filter:brightness(2)}100%{filter:none}}
-.model{display:flex;justify-content:space-between;align-items:baseline;color:#f1f2f3;font:italic 800 13px Archivo,sans-serif;margin:0 4px 10px;letter-spacing:.01em}
-.model small{font:700 9px "IBM Plex Sans",sans-serif;color:#b9bec4;font-style:normal;margin-left:4px}
-.model span{font-style:normal;font-weight:800;color:#f1f2f3}
+.model{display:flex;justify-content:space-between;align-items:baseline;font:italic 600 14px Archivo,sans-serif;margin:0 4px 10px}
+.model span{font-style:normal}
 .kp{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:center;margin-top:16px}
 .col{display:grid;gap:8px}
-.k{display:grid;place-items:center;height:30px;border:0;border-radius:7px;background:linear-gradient(#2c2e31,#17181a);color:#f3f4f5;font:700 10px Archivo,sans-serif;
- box-shadow:0 2px 0 #000,inset 0 1px 0 #ffffff24,0 0 0 1px #000;cursor:default;padding:0}
+.k{display:grid;place-items:center;height:32px;border:0;border-radius:7px;background:linear-gradient(#2c2e31,#17181a);color:#f3f4f5;font:600 11px Archivo,sans-serif;
+ box-shadow:0 2px 0 #000,inset 0 1px 0 #ffffff24,0 0 0 1px #000;padding:0}
 .k.w{background:linear-gradient(#e9ebed,#c3c8cd);color:#0d0e10;box-shadow:0 2px 0 #5d6369,inset 0 1px 0 #fff,0 0 0 1px #000}
 .k.r{background:linear-gradient(#ee3d34,#b9211b);color:#fff;box-shadow:0 2px 0 #5c0e0a,inset 0 1px 0 #ff8a80,0 0 0 1px #000}
-.k.on{transform:translateY(2px);box-shadow:0 0 0 #0b0c0e}
-button.k[data-key]{cursor:pointer}
+.k.on{transform:translateY(2px);box-shadow:0 0 0 1px #000;background:#4a4e53}
+button.k{cursor:pointer}
 .pad{aspect-ratio:1;border-radius:24%;position:relative;background:linear-gradient(160deg,#55595e,#2a2d30 55%,#1d1f21);box-shadow:inset 0 2px 5px #000b,0 0 0 2px #0a0b0c,0 1px 0 2px #ffffff14}
 .pad::before{content:"";position:absolute;inset:31%;border-radius:22%;background:linear-gradient(160deg,#3b3e42,#1a1b1d);box-shadow:inset 0 1px 0 #ffffff26,0 0 0 1px #000}
-.pad button{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;border-radius:50%;background:transparent;color:#cfd5db;font-size:13px;cursor:pointer;z-index:1}
-.pad button:hover,.pad .on{color:#fff;background:#ffffff14}
-.pad .u{left:50%;top:15%}.pad .d{left:50%;top:85%}.pad .l{left:15%;top:50%}.pad .r{left:85%;top:50%}.pad .c{left:50%;top:50%;font:800 9px Archivo,sans-serif}
+.pad button,.pad span{position:absolute;display:grid;place-items:center;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;border-radius:50%;background:transparent;color:#e4e8eb;font-size:14px;z-index:1}
+.pad button{cursor:pointer}
+.pad button:hover{background:#ffffff1f}
+.pad button.on{background:#ffffff59;color:#fff}
+.pad .u{left:50%;top:15%}.pad .d{left:50%;top:85%}.pad .l{left:15%;top:50%}.pad .r{left:85%;top:50%}.pad .c{left:50%;top:50%;font-size:10px;font-weight:600}
 .row4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
 .lower{display:grid;grid-template-columns:1fr 1.25fr;gap:12px;margin-top:14px}
 .math{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
 .nums{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
-.nums .k,.math .k{height:26px}
+.nums .k,.math .k{height:27px}
 .abc{display:grid;grid-template-columns:repeat(9,1fr);gap:5px;margin-top:12px}
-.abc .k{height:18px;border-radius:5px;font-size:8.5px;background:linear-gradient(#26282b,#141517)}
-.calc.mini{--w:340px}
+.abc .k{height:19px;border-radius:5px;font-size:9px;background:linear-gradient(#26282b,#141517)}
+.calc.mini{--w:360px}
 .calc.mini .lower,.calc.mini .abc{display:none}
 
-/* Abschnitte */
-.eyebrow{color:var(--acc);font-weight:600;margin-bottom:10px}
-.split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
-
-/* Weg */
-.way{background:var(--panel);border-block:1px solid var(--line)}
-.track{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,40px);margin-top:48px}
-.track svg.line{position:absolute;left:0;top:58px;width:100%;height:4px;overflow:visible}
-.st{position:relative;text-align:center}
-.st .ic{width:116px;height:116px;margin:0 auto 20px;border-radius:28px;background:var(--raise);display:grid;place-items:center;box-shadow:inset 0 0 0 1px var(--line);position:relative;z-index:1}
-.st p{color:var(--mute);max-width:30ch;margin:0 auto}
-@media(max-width:700px){.track{grid-template-columns:minmax(0,1fr)}.track svg.line{display:none}}
-
-/* Qualitaet */
-.cmp{position:relative;border-radius:var(--r);overflow:hidden;background:#000;aspect-ratio:119/212;max-height:620px;margin:0 auto;touch-action:none;user-select:none;box-shadow:0 30px 60px -20px #000}
-.cmp img,.cmp canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;image-rendering:pixelated}
-.cmp canvas{clip-path:inset(0 0 0 var(--cut,50%))}
-.cmp .handle{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:3px;background:#fff;transform:translateX(-1px)}
-.cmp .handle::after{content:"◂ ▸";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:#fff;color:#111;border-radius:20px;padding:6px 10px;font:800 13px Archivo,sans-serif;white-space:nowrap}
-.cmp .tag{position:absolute;bottom:12px;background:#000b;border-radius:8px;padding:4px 10px;font-size:13px;font-weight:600}
-.cmp .tl{left:12px}.cmp .tr{right:12px}
-.seg{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 18px}
-.seg button{min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--raise);color:var(--ink);font:700 15px Archivo,sans-serif;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.qs div{background:var(--panel);border-radius:14px;padding:14px;box-shadow:inset 0 0 0 1px var(--line)}
-.qs b{display:block;font:800 28px Archivo,sans-serif}
-.qs span{font-size:14px;color:var(--mute)}
-.cmpwrap{max-width:380px;width:100%;margin:0 auto}
-
-/* Beispiele */
-.reel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 2px 18px;margin-top:36px;scrollbar-width:thin}
-.card{flex:0 0 200px;scroll-snap-align:start;background:var(--panel);border-radius:var(--r);padding:12px;box-shadow:inset 0 0 0 1px var(--line);
- text-align:left;color:inherit;border:0;cursor:pointer;font:inherit;transition:transform .2s,box-shadow .2s}
-.card:hover,.card:focus-visible{transform:translateY(-4px);box-shadow:inset 0 0 0 1px var(--mute)}
-.card[aria-current=true]{box-shadow:inset 0 0 0 2px var(--acc)}
-.card canvas{width:100%;aspect-ratio:119/212;border-radius:10px;background:#000;display:block;image-rendering:pixelated}
-.card b{display:block;margin-top:10px;font:700 16px Archivo,sans-serif}
-.card span{font-size:13px;color:var(--mute)}
-.reelnav{display:flex;gap:8px;justify-content:flex-end}
-.reelnav button{width:48px;height:48px;border-radius:50%;border:0;background:var(--raise);color:var(--ink);font-size:18px;cursor:pointer;box-shadow:inset 0 0 0 1px var(--line)}
-.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
-
-/* Funktionen */
-.bento{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:40px}
-.tile{background:var(--panel);border-radius:var(--r);padding:24px;box-shadow:inset 0 0 0 1px var(--line);overflow:hidden;position:relative}
-.tile p{color:var(--mute);font-size:15px}
-.tile.big{grid-column:span 2;grid-row:span 2;display:flex;flex-direction:column}
-.tile.wide{grid-column:span 2}
-.tile.blue{background:var(--acc);color:#1c0504}.tile.blue p{color:#3d0d0a}
-@media(max-width:900px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.bento{grid-template-columns:minmax(0,1fr)}.tile.big,.tile.wide{grid-column:auto;grid-row:auto}}
-.stack{position:relative;flex:1;min-height:220px;margin-top:20px}
-.stack div{position:absolute;left:50%;width:46%;aspect-ratio:119/170;border-radius:12px;transform:translateX(-50%);box-shadow:0 10px 30px #0008;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s}
-.mem{height:14px;border-radius:8px;background:var(--raise);overflow:hidden;margin-top:16px}
-.mem i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc),#ff9a8f);transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.list2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:2px 28px;margin-top:28px}
-.list2 div{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
-.list2 svg{flex:none;width:22px;height:22px;color:var(--acc);margin-top:2px}
-.list2 b{display:block}
-.list2 span{color:var(--mute);font-size:15px}
-
-/* Preise */
-.prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:44px;align-items:stretch}
-@media(max-width:1060px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){.prices{grid-template-columns:minmax(0,1fr)}}
-.plan{background:var(--panel);border-radius:22px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;box-shadow:inset 0 0 0 1px var(--line);position:relative}
-.plan.hot{background:linear-gradient(180deg,#3a1715,#15181b 60%);box-shadow:inset 0 0 0 2px var(--acc)}
-.plan .badge{position:absolute;top:-13px;left:22px;background:var(--acc);color:#1c0504;font:800 13px Archivo,sans-serif;padding:4px 12px;border-radius:20px}
-.plan .badge.w{background:var(--ink)}
-.price{display:flex;align-items:baseline;gap:6px}
-.price b{font:900 52px/1 Archivo,sans-serif}
-.price span{color:var(--mute)}
-.perday{font-size:14px;color:var(--acc);font-weight:600;min-height:22px}
-.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:15px}
-.plan li{display:flex;gap:10px}
-.plan li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:5px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 10.5l3.2 3L15 6.5' fill='none' stroke='%2306131f' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
-.plan .btn{margin-top:auto;width:100%}
-.lenbar{display:grid;gap:4px}
-.lenbar small{color:var(--mute);font-size:13px}
-.lenbar div{height:10px;border-radius:6px;background:var(--raise);overflow:hidden}
-.lenbar i{display:block;height:100%;width:0;background:var(--ink);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
-.plan.hot .lenbar i{background:var(--acc)}
-.compare{margin-top:48px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{padding:14px 12px;text-align:left;border-bottom:1px solid var(--line)}
-th{font:700 15px Archivo,sans-serif;color:var(--mute)}
-td:first-child{color:var(--mute)}
-.note{font-size:14px;color:var(--mute);margin-top:16px}
+/* Beispiele: alle gleich hoch, Hochformat und Querformat nebeneinander */
+.reel{display:flex;gap:14px;list-style:none;margin-top:44px}
+.reel li{flex:var(--ar) 1 0}
+.card{display:block;width:100%;padding:0;border:0;background:none;text-align:left;cursor:pointer}
+.card canvas{display:block;width:100%;aspect-ratio:var(--ar);border-radius:4px;background:#000;image-rendering:pixelated;outline:0 solid var(--rot);transition:outline-width .12s}
+.card:hover canvas{outline-width:3px}
+.card b{display:block;margin-top:12px;font-weight:600;line-height:1.25}
+.card[aria-current=true] b{color:var(--rot);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
+.unter{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:28px}
+@media(max-width:820px){.reel{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;margin-inline:calc(-1*var(--rand));padding:4px var(--rand) 14px;scroll-padding:var(--rand)}
+ .reel li{flex:0 0 auto;scroll-snap-align:start}.card,.card canvas{width:calc(var(--ar)*290px)}}
 
 /* Konverter */
-.app{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:clamp(20px,4vw,48px);align-items:start;margin-top:40px}
+.app{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:clamp(32px,6vw,96px);align-items:start;margin-top:48px}
 @media(max-width:960px){.app{grid-template-columns:minmax(0,1fr)}}
-.box{background:var(--panel);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:inset 0 0 0 1px var(--line);display:grid;gap:20px}
-.planbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;background:var(--raise);border-radius:16px;padding:14px 16px}
-.planbar b{font:800 18px Archivo,sans-serif}
-.planbar .lim{color:var(--mute);font-size:15px;flex:1 1 200px}
-.planbar a{font-weight:600;color:var(--acc)}
-.redeem{display:flex;gap:8px;flex-wrap:wrap}
-.redeem input{flex:1 1 200px}
-.drop{border:2px dashed #46505b;border-radius:18px;padding:30px 18px;text-align:center;cursor:pointer;transition:border-color .2s,background .2s;display:block}
-.drop:hover,.drop.over{border-color:var(--acc);background:#ff514512}
-.drop strong{display:block;font:800 21px Archivo,sans-serif}
-.drop span{color:var(--mute)}
-.sr{position:absolute;opacity:0;width:1px;height:1px;overflow:hidden}
-#list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-#list li{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--raise);border-radius:14px;padding:8px 8px 8px 14px}
-#list .nr{font:800 16px Archivo,sans-serif;color:var(--acc)}
+.plan{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:baseline}
+.plan b{font-weight:600}.plan a{padding:10px 0}.plan span{color:var(--leise)}
+.redeem{margin:4px 0 22px}
+.redeem summary{display:inline-block;padding:10px 0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;list-style:none}
+.redeem summary::-webkit-details-marker{display:none}
+.redeem form{display:flex;flex-wrap:wrap;gap:10px;padding:6px 0 4px}
+.redeem input{flex:1 1 220px}
+.redeem p{flex:1 0 100%;color:#ffb3ad;font-size:15px}
+.redeem p:empty{display:none}
+select,input[type=text],input[type=number]{height:48px;width:100%;padding:0 12px;border:1px solid #858c93;border-radius:6px;background-color:#fff;color:#17191b}
+/* Dokumentfenster wie am Rechner: graue Leiste mit Dateiname, darunter weisse Flaeche */
+.doc{background:var(--lcd);color:var(--text);border-radius:6px;overflow:hidden;--leise:#4b5158;--fokus:#17191b}
+.docbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--leiste);font-size:15px}
+.docbar label,.docbar span{flex:none}
+.docbar input{height:36px;max-width:220px}
+.drop{display:block;padding:40px 18px;text-align:center;cursor:pointer;transition:background-color .15s}
+.drop:hover,.drop.over{background:#fbe3e1}
+.drop:focus-within{outline:3px solid var(--rot);outline-offset:-6px}
+.drop strong{display:block;font:800 34px/1.05 var(--titel)}
+.drop span{color:var(--leise)}
+.voll .drop{padding:16px 18px;border-top:1px solid var(--leiste)}
+.voll .drop strong{font:600 17px/1.4 Archivo,sans-serif;text-decoration:underline;text-underline-offset:3px}
+.voll .drop span{display:none}
+.sr{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+#list{list-style:none}
+#list li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:10px 12px;align-items:center;padding:10px 12px 10px 14px}
+#list li+li{border-top:1px solid var(--leiste)}
+#list .nr{color:var(--rot);font-weight:600;font-variant-numeric:tabular-nums}
 #list .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
-#list .st2{display:block;font-size:13px;color:var(--mute);font-weight:400;white-space:normal}
-#list .act{display:flex;gap:4px;align-items:center}
-#list .act label{font-size:12px;color:var(--mute);display:flex;align-items:center;gap:4px}
-#list .act input{width:64px;height:44px;padding:0 6px}
-.ib{width:44px;height:44px;border-radius:12px;border:0;background:var(--key);color:var(--ink);cursor:pointer;font-size:15px}
-.ib:hover{background:var(--keyhi)}
-@media(max-width:560px){#list li{grid-template-columns:24px minmax(0,1fr)}#list .act{grid-column:1/-1;justify-content:flex-end}}
-.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
-label.o{display:grid;gap:6px;font-size:14px;font-weight:600}
-select,input[type=text],input[type=number]{font:16px "IBM Plex Sans",sans-serif;height:48px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:0 12px;width:100%}
-.go{display:flex;flex-wrap:wrap;gap:10px}.go .btn{flex:1 1 200px}
-.usbhint{font-size:14px;color:var(--mute);margin-top:10px}
-#usb .lock{font-size:13px;font-weight:600;color:var(--acc);margin-left:4px}
-.bar{height:12px;border-radius:8px;background:var(--raise);overflow:hidden}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .2s}
-#msg{min-height:1.6em;font-weight:500}
-#msg.warn{color:#ffb15c}
-.result{display:none;gap:10px}
-.result.on{display:grid}
-.meter{display:grid;gap:6px;font-size:14px;color:var(--mute)}
-.meter div{height:10px;border-radius:6px;background:var(--raise);overflow:hidden}
-.meter i{display:block;height:100%;background:var(--acc);transition:width .6s}
-.meter i.full{background:#ffb15c}
-.side{position:sticky;top:84px;display:grid;gap:14px;justify-items:center}
-.side p{color:var(--mute);font-size:14px;text-align:center;max-width:36ch}
+#list .st2{display:block;font-size:15px;font-weight:400;color:var(--leise);white-space:normal}
+#list .st2.fehler{color:var(--rot)}
+#list .act{display:flex;gap:6px;align-items:center}
+#list label{display:flex;align-items:center;gap:6px;font-size:15px;color:var(--leise)}
+#list input{width:72px;height:44px;padding:0 8px}
+.ib{width:44px;height:44px;border:0;border-radius:6px;background:var(--taste);cursor:pointer;font-size:14px}
+.ib:hover:not(:disabled){background:var(--leiste)}
+.ib:disabled{opacity:.35;cursor:default}
+@media(max-width:620px){#list li{grid-template-columns:22px minmax(0,1fr)}#list .act{grid-column:1/-1;justify-content:flex-end}}
+.opts{display:grid;grid-template-columns:1fr 1fr 1.6fr;gap:14px;margin:22px 0}
+.opts label{display:grid;gap:6px;font-size:15px}
+@media(max-width:620px){.opts{grid-template-columns:1fr 1fr}.opts label:last-child{grid-column:1/-1}}
+#go{width:100%;min-height:60px;font-size:20px}
+.bar{height:8px;margin-top:18px;border-radius:2px;background:#33363a;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:#e8483f;transition:width .2s}
+#msg{margin-top:16px;min-height:1.5em}
+#msg.warn{color:#ffb3ad}
+#result{margin-top:14px}
+.meter{display:grid;gap:8px;color:var(--leise)}
+.meter div{height:8px;border-radius:2px;background:#33363a;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#f1f2f3;transition:width .6s}
+.meter i.full{background:#e8483f}
+.go{display:flex;flex-wrap:wrap;gap:12px;margin:22px 0 12px}
+.go .taste{flex:1 1 230px}
+.klein{font-size:15px;color:var(--leise);max-width:62ch}
+.side{display:grid;gap:18px;justify-items:center}
+.side .klein{max-width:34ch;text-align:center}
+@media(min-width:961px){.side{position:sticky;top:84px}}
 
-/* Anleitung + FAQ */
-.howto{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:28px;margin-top:36px}
-.howto ol,.howto ul{margin:0;padding-left:1.2em;color:var(--mute)}
-.howto li{margin-bottom:8px}
-.howto li b{color:var(--ink)}
-.faq{max-width:820px;margin-top:32px}
-details{border-top:1px solid var(--line)}
-details:last-child{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;list-style:none;padding:20px 40px 20px 0;font:700 19px Archivo,sans-serif;position:relative}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:26px;color:var(--acc);transition:transform .2s}
-details[open] summary::after{transform:rotate(45deg)}
-details p{color:var(--mute);padding:0 0 20px;max-width:68ch}
+/* Vergleich */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,400px);gap:clamp(36px,7vw,110px);align-items:center}
+@media(max-width:900px){.split{grid-template-columns:minmax(0,1fr)}}
+.seg{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 22px}
+.seg button{min-height:46px;padding:0 20px;border:0;border-radius:7px;background:#f4f5f6;box-shadow:0 3px 0 #8b9299;font-weight:600;cursor:pointer}
+.seg button[aria-pressed=true]{background:#26282b;color:#fff;box-shadow:0 1px 0 #050506;transform:translateY(2px)}
+.farben{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:3px;max-width:520px;margin-top:20px;aspect-ratio:16/4.1;align-content:start}
+.farben i{aspect-ratio:1;border-radius:2px;animation:farbe .28s both cubic-bezier(.2,1.4,.5,1)}
+@keyframes farbe{from{transform:scale(0)}}
+.cmp{position:relative;width:min(100%,380px);margin:0 auto;aspect-ratio:119/212;border-radius:4px;overflow:hidden;background:#000;touch-action:pan-y;user-select:none;cursor:ew-resize}
+.cmp img,.cmp canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp canvas{image-rendering:pixelated;clip-path:inset(0 0 0 var(--cut,50%))}
+.griff{position:absolute;top:0;bottom:0;left:var(--cut,50%);width:4px;margin-left:-2px;background:#fff}
+.griff::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;margin:-22px;border-radius:9px;background:linear-gradient(90deg,transparent 15px,#17191b 15px 17px,transparent 17px 21px,#17191b 21px 23px,transparent 23px 27px,#17191b 27px 29px,transparent 29px) center/44px 16px no-repeat,#f4f5f6;box-shadow:0 3px 0 #8b9299,0 0 0 1px #0003}
+.cmp .tag{position:absolute;top:12px;padding:3px 9px;border-radius:3px;background:#121314;color:#fff;font-size:14px;font-weight:600}
+.cmp .tl{left:12px}.cmp .tr{right:12px}
 
-/* Schluss */
-.final{text-align:center;background:radial-gradient(ellipse at 50% 120%,#143456,transparent 60%)}
-.final .lead{margin:16px auto 30px}
-footer{border-top:1px solid var(--line);padding:36px 0;color:var(--mute);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}
+/* Preise: ein Bild im Streifen = eine Sekunde Video, in den Farben der Stufe */
+.stufen{list-style:none;margin-top:52px}
+.stufe{display:grid;grid-template-columns:220px minmax(0,1fr) 224px;gap:22px 28px;align-items:end;padding:26px 0 40px;border-top:3px solid var(--text)}
+.stufe h3{font-size:21px}
+.stufe .preis{display:flex;align-items:flex-end;gap:12px;margin-top:2px}
+.stufe .preis b{font:800 62px/.85 var(--titel);white-space:nowrap}
+.stufe .preis small{font-size:15px;line-height:1.25;color:var(--leise)}
+.stufe .tipp{display:inline-block;margin-left:10px;padding:3px 8px;border-radius:4px;background:var(--rot);color:#fff;font-size:14px;line-height:1.3;vertical-align:1px}
+.werte{display:grid;grid-template-columns:1.1fr 1.2fr .8fr 1.5fr;gap:6px 18px;list-style:none;line-height:1.35}
+.stufe .taste{width:100%;white-space:nowrap}
+.film{grid-column:1/-1;display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}
+.film i{aspect-ratio:60/107;border-radius:2px;background-size:2000% 100%;image-rendering:pixelated;background-color:var(--leiste)}
+.film.endlos{-webkit-mask:linear-gradient(90deg,#000 72%,transparent);mask:linear-gradient(90deg,#000 72%,transparent)}
+.film.warte i{opacity:0}
+.film.lauf i{animation:rein .16s both;animation-delay:calc(var(--i)*45ms)}
+@keyframes rein{from{opacity:0;transform:translateX(18px)}}
+@media(max-width:1000px){.stufe{grid-template-columns:minmax(0,1fr) 224px}.werte{grid-column:1/-1;grid-row:2;grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.stufe{grid-template-columns:minmax(0,1fr)}.werte{grid-row:auto}.stufe .film{order:1}.stufe .taste{order:2}.film{grid-template-columns:repeat(10,minmax(0,1fr))}
+ .film.endlos{-webkit-mask:linear-gradient(160deg,#000 62%,transparent);mask:linear-gradient(160deg,#000 62%,transparent)}}
 
-/* Dialog */
-dialog{border:0;border-radius:22px;background:var(--panel);color:var(--ink);padding:28px;max-width:440px;width:calc(100% - 32px);box-shadow:0 0 0 1px var(--line),0 30px 80px #000}
-dialog::backdrop{background:#000a}
-dialog p{color:var(--mute);margin:10px 0 20px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;transition:transform .3s;z-index:30;max-width:calc(100% - 32px)}
-.toast.on{transform:translate(-50%,0)}
+/* Funktionen, Anleitung, Fragen */
+.kann{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 48px;margin:44px 0 0}
+.kann dt{font-weight:600}.kann dd{margin:2px 0 0;color:var(--leise);text-wrap:pretty}
+@media(max-width:900px){.kann{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px}}
+@media(max-width:520px){.kann{grid-template-columns:minmax(0,1fr)}}
+.wege{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 56px;margin-top:40px}
+.wege ol{margin-top:12px;padding-left:1.3em;color:var(--leise)}
+.wege ul{margin-top:12px;list-style:none;color:var(--leise)}
+.wege li{margin-bottom:10px}
+@media(max-width:900px){.wege{grid-template-columns:minmax(0,1fr)}}
+.fragen{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:32px 64px;align-items:start}
+@media(max-width:900px){.fragen{grid-template-columns:minmax(0,1fr)}}
+.fragen details{border-bottom:1px solid #aab0b6}
+.fragen summary{display:flex;justify-content:space-between;gap:20px;padding:18px 0;font-size:19px;font-weight:600;line-height:1.3;cursor:pointer;list-style:none}
+.fragen summary::-webkit-details-marker{display:none}
+.fragen summary::after{content:"";flex:none;width:12px;height:12px;margin:4px 6px 0 0;border:solid var(--rot);border-width:0 3px 3px 0;transform:rotate(45deg);transition:transform .15s}
+.fragen details[open] summary::after{transform:translateY(6px) rotate(225deg)}
+.fragen details p{padding:0 0 22px;max-width:64ch;color:var(--leise)}
 
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+footer{padding:40px 0 56px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 56px;align-items:baseline;justify-content:space-between}
+footer .logo{font-size:24px}
+footer p{max-width:64ch;color:var(--leise)}
+
+dialog{width:calc(100% - 32px);max-width:440px;padding:26px;border:0;border-radius:10px;background:var(--lcd);color:var(--text);overscroll-behavior:contain}
+dialog::backdrop{background:#000b}
+dialog h3{font:800 32px/1 var(--titel)}
+dialog p{margin:12px 0 22px;color:var(--leise)}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));z-index:30;width:max-content;max-width:calc(100% - 32px);padding:12px 18px;border-radius:6px;background:var(--front);color:#fff;
+ box-shadow:0 0 0 1px #fff4;visibility:hidden;opacity:0;transform:translate(-50%,12px);transition:opacity .2s,transform .2s,visibility .2s}
+.toast.on{visibility:visible;opacity:1;transform:translate(-50%,0)}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 <nav aria-label="Hauptmenü"><div class="wrap">
-  <a class="logo" href="#top" aria-label="Rechenkino Startseite">
-    <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="8" fill="#ff5145"/><g fill="#1c0504"><rect x="10" y="7" width="4" height="4"/><rect x="10" y="11" width="4" height="4"/><rect x="14" y="11" width="4" height="4"/><rect x="10" y="15" width="4" height="4"/><rect x="14" y="15" width="4" height="4"/><rect x="18" y="13" width="4" height="4"/><rect x="10" y="19" width="4" height="4"/></g></svg>
-    Rechenkino</a>
-  <div class="links"><a href="#beispiele">Beispiele</a><a href="#qualitaet">Qualität</a><a href="#funktionen">Funktionen</a><a href="#preise">Preise</a><a href="#faq">Fragen</a></div>
-  <a class="btn p" href="#konverter">Gratis testen</a>
+  <a class="logo" href="#top" aria-label="Rechenkino, zum Seitenanfang">
+    <svg viewBox="0 0 30 30" aria-hidden="true"><rect width="30" height="30" rx="5" fill="#c8231d"/><path fill="#fff" d="M10 7h4v4h4v2h4v4h-4v2h-4v4h-4z"/></svg>
+    <span translate="no">Rechenkino</span></a>
+  <div class="links"><a href="#beispiele">Beispiele</a><a href="#konverter">Konverter</a><a href="#preise">Preise</a><a href="#fragen">Fragen</a></div>
 </div></nav>
 
 <header class="hero" id="top">
   <canvas id="field" aria-hidden="true"></canvas>
-  <div class="amb" id="amb" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <h1>Deine Videos. Auf deinem TI&#8209;Nspire.</h1>
-      <p class="lead">Zieh Videos hinein und bekomm eine einzige Datei für deinen Rechner. Dort scrollst du mit <kbd>▲</kbd> <kbd>▼</kbd> durch, wie in einem Feed. Ohne Ndless, ohne Installation, direkt im Browser.</p>
-      <div class="cta"><a class="btn p" href="#konverter">Gratis ausprobieren</a><a class="btn s" href="#preise">Preise ansehen</a></div>
-      <div class="facts">
-        <div><b class="num">119×212</b><span>Pixel, volle Bildschirmhöhe</span></div>
-        <div><b class="num">64</b><span>Farben im Pro-Abo</span></div>
-        <div><b class="num">0 €</b><span>zum Ausprobieren</span></div>
-      </div>
+      <h1>Schau deine Videos auf dem TI&#8209;Nspire</h1>
+      <p class="lead">Zieh ein paar Videos hinein und du bekommst eine Datei für deinen Rechner. Dort blätterst du mit <kbd>▲</kbd> und <kbd>▼</kbd> weiter wie im Feed. Ndless brauchst du dafür nicht.</p>
+      <div class="los"><a class="taste hell" href="#konverter">Gratis ausprobieren</a><a href="#preise">Preise ansehen</a></div>
+      <p class="now">Läuft gerade: <b id="nowName">…</b></p>
     </div>
-    <div>
-      <div class="stage" id="heroStage"></div>
-      <div class="now"><span>Läuft gerade: <b id="nowName">…</b></span><span class="dots" id="dots"></span></div>
-    </div>
+    <div class="stage" id="heroStage"></div>
   </div>
 </header>
 
-<section class="band way" aria-labelledby="h-way"><div class="wrap">
-  <p class="eyebrow">So einfach geht's</p>
-  <h2 id="h-way">Vom Handy-Video zum Rechner in drei Handgriffen.</h2>
-  <div class="track">
-    <svg class="line" aria-hidden="true" preserveAspectRatio="none" viewBox="0 0 100 4"><line x1="16" y1="2" x2="84" y2="2" stroke="#2a2f35" stroke-width="4"/><line id="trackLine" x1="16" y1="2" x2="84" y2="2" stroke="#ff5145" stroke-width="4" stroke-dasharray="68" stroke-dashoffset="68"/></svg>
-    <div class="st"><div class="ic"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="10" y="6" width="36" height="44" rx="6" fill="#2c3137"/><path d="M24 20l12 8-12 8z" fill="#ff5145"/></svg></div><h3>Videos hineinziehen</h3><p>mp4, mov, webm oder gif, so viele du willst. Die Reihenfolge legst du selbst fest.</p></div>
-    <div class="st"><div class="ic"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><g fill="#ff5145"><rect x="8" y="8" width="12" height="12" rx="2"/><rect x="22" y="8" width="12" height="12" rx="2" opacity=".6"/><rect x="36" y="8" width="12" height="12" rx="2" opacity=".3"/><rect x="8" y="22" width="12" height="12" rx="2" opacity=".6"/><rect x="22" y="22" width="12" height="12" rx="2"/><rect x="36" y="22" width="12" height="12" rx="2" opacity=".6"/><rect x="8" y="36" width="12" height="12" rx="2" opacity=".3"/><rect x="22" y="36" width="12" height="12" rx="2" opacity=".6"/><rect x="36" y="36" width="12" height="12" rx="2"/></g></svg></div><h3>Im Browser umwandeln</h3><p>Dein Video wird auf Rechner-Pixel und Rechner-Farben gebracht. Hochgeladen wird nichts.</p></div>
-    <div class="st"><div class="ic"><svg width="56" height="56" viewBox="0 0 56 56" aria-hidden="true"><rect x="14" y="4" width="28" height="48" rx="7" fill="#2c3137"/><rect x="18" y="9" width="20" height="15" rx="2" fill="#ff5145"/><circle cx="28" cy="34" r="5" fill="#4a5058"/><g fill="#dde1e5"><rect x="18" y="42" width="5" height="4" rx="1"/><rect x="25.5" y="42" width="5" height="4" rx="1"/><rect x="33" y="42" width="5" height="4" rx="1"/></g></svg></div><h3>Ab auf den Rechner</h3><p>Ab Start schickt die Seite die Datei per USB direkt auf deinen CX II. Gratis lädst du sie herunter und ziehst sie mit der TI-Software rüber.</p></div>
-  </div>
+<main>
+<section id="beispiele" aria-labelledby="h-ex"><div class="wrap">
+  <h2 id="h-ex">So sieht das am Rechner aus</h2>
+  <p class="lead">Sechs Videos, umgewandelt mit den Pro-Einstellungen: 15&nbsp;Bilder pro Sekunde, bis zu 64&nbsp;Farben. Tipp eins an, dann läuft es oben auf dem Rechner.</p>
+  <p id="loading" class="lead" role="status">Beispiele werden geladen …</p>
+  <ul class="reel" id="reel"></ul>
+  <div class="unter"><button class="taste" id="halt" hidden>Videos anhalten</button></div>
 </div></section>
 
-<section class="band" id="beispiele" aria-labelledby="h-ex"><div class="wrap">
-  <div class="head">
-    <div><p class="eyebrow">Beispiele</p><h2 id="h-ex">So sieht's am Rechner aus.</h2>
-    <p class="lead">Echte Ausgabe des Konverters, Bild für Bild. Wähl ein Video, es läuft oben auf dem Rechner.</p></div>
-    <div class="reelnav"><button id="rl" aria-label="Nach links">◀</button><button id="rr" aria-label="Nach rechts">▶</button></div>
-  </div>
-  <div class="reel" id="reel"><p class="lead" id="loading">Beispiele werden geladen …</p></div>
-</div></section>
-
-<section class="band way" id="qualitaet" aria-labelledby="h-q"><div class="wrap split">
-  <div>
-    <p class="eyebrow">Qualität im Vergleich</p>
-    <h2 id="h-q">Mehr Farben, mehr Details.</h2>
-    <p class="lead">Links das Original, rechts das, was dein Rechner zeigt. Zieh den Regler und vergleich die Stufen.</p>
-    <div class="seg" role="group" aria-label="Stufe wählen" id="seg"></div>
-    <div class="qs"><div><b class="num" id="qCols">16</b><span>Farben</span></div><div><b class="num" id="qFps">8</b><span>Bilder pro Sekunde</span></div><div><b class="num" id="qSec">5 s</b><span>Videolänge</span></div></div>
-  </div>
-  <div class="cmpwrap">
-    <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Vergleichsregler Original gegen Rechner" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
-      <img src="orig.jpg" alt="Originalbild aus dem Beispielvideo Superkraft-Ente">
-      <canvas id="qcv" width="119" height="212"></canvas>
-      <div class="handle"></div><span class="tag tl">Original</span><span class="tag tr">Rechner</span>
-    </div>
-  </div>
-</div></section>
-
-<section class="band" id="funktionen" aria-labelledby="h-f"><div class="wrap">
-  <p class="eyebrow">Funktionen</p>
-  <h2 id="h-f">Alles drin, was ein Rechner-Kino braucht.</h2>
-  <div class="bento">
-    <div class="tile big"><h3>Scrollen wie im Feed</h3><p>Pack beliebig viele Videos in eine Datei. Am Rechner wechselst du mit ▲ ▼, nach dem letzten geht's wieder von vorn.</p><div class="stack" id="stack" aria-hidden="true"></div></div>
-    <div class="tile blue"><h3>Kein Ndless</h3><p>Läuft mit dem normalen Betriebssystem. Nichts zu hacken, nichts zu installieren.</p></div>
-    <div class="tile"><h3>Bleibt bei dir</h3><p>Umgewandelt wird in deinem Browser. Deine Videos verlassen nie deinen Computer.</p></div>
-    <div class="tile wide"><h3>Speicher im Blick</h3><p>Vor dem Download siehst du, wie viel Platz die Datei am Rechner braucht.</p><div class="mem"><i id="memBar"></i></div></div>
-  </div>
-  <div class="list2">
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14"/></svg><p><b>Automatisch scharf</b><span>Hochkant volle Bildschirmhöhe, quer doppelt vergrößert.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16"/></svg><p><b>Eigene Farbpalette</b><span>Für jedes Video die bis zu 64 passendsten Farben.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg><p><b>Flimmerfilter</b><span>Ruhige Flächen bleiben ruhig, die Datei wird kleiner.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v12M6 9l6 6 6-6M4 21h16"/></svg><p><b>Startzeit wählen</b><span>Nimm genau die Sekunden, die du willst.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg><p><b>Pause und Neustart</b><span><kbd>enter</kbd> pausiert, <kbd>esc</kbd> startet das Video neu.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><p><b>Live-Vorschau</b><span>Vor dem Download läuft alles schon auf dem Rechner hier.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="7" y="2" width="10" height="20" rx="2"/><rect x="2" y="7" width="20" height="10" rx="2" opacity=".5"/></svg><p><b>Hoch und quer</b><span>TikToks, Shorts und normale Videos in einer Datei gemischt.</span></p></div>
-    <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M9 4v4h6V4M12 12v6"/></svg><p><b>Ein Download</b><span>Eine ZIP mit einer .tns, egal wie viele Videos.</span></p></div>
-  </div>
-</div></section>
-
-<section class="band way" id="preise" aria-labelledby="h-p"><div class="wrap">
-  <p class="eyebrow">Preise</p>
-  <h2 id="h-p">Gratis starten. Upgraden, wenn's mehr sein soll.</h2>
-  <p class="lead">Alle Stufen haben dieselbe Bildschärfe und beliebig viele Videos pro Datei. Mehr Geld heißt längere Videos, flüssigere Bewegung und mehr Farben.</p>
-  <div class="prices" id="prices"></div>
-  <div class="compare"><table id="cmpTable"></table></div>
-  <p class="note">Preise pro Monat. Sichere Bezahlung über Stripe mit Karte, Apple Pay oder Google Pay. Direkt nach dem Bezahlen siehst du deinen Freischalt-Code, den du hier im Konverter einlöst.</p>
-</div></section>
-
-<section class="band" id="konverter" aria-labelledby="h-k"><div class="wrap">
-  <p class="eyebrow">Konverter</p>
-  <h2 id="h-k">Mach deine eigene Rechner-Datei.</h2>
+<section class="front" id="konverter" aria-labelledby="h-k"><div class="wrap">
+  <h2 id="h-k">Videos umwandeln</h2>
+  <p class="lead">Alles läuft in deinem Browser, hochgeladen wird nichts. Die fertige Datei lädst du herunter oder schickst sie ab dem Start-Plan per USB direkt auf den Rechner.</p>
   <div class="app">
-    <div class="box">
-      <div class="planbar"><b id="planName">Gratis</b><span class="lim" id="planLim"></span><a href="#preise" id="upLink">Upgrade</a></div>
-      <details id="redeemBox"><summary style="font-size:16px;padding:6px 40px 6px 0">Freischalt-Code einlösen</summary>
-        <div class="redeem"><input type="text" id="code" placeholder="RK-PLUS-ABCD-EFGH" autocomplete="off" spellcheck="false" aria-label="Freischalt-Code"><button class="btn s" id="redeem">Einlösen</button></div></details>
-      <label class="drop" id="drop" for="file"><strong>Videos hier hineinziehen</strong><span>oder tippen zum Auswählen</span>
-        <input type="file" id="file" class="sr" accept="video/*,.gif,.mkv" multiple></label>
-      <div><ul id="list"></ul><p id="empty" style="color:var(--mute)">Noch keine Videos. Die Reihenfolge hier ist die Reihenfolge am Rechner.</p></div>
-      <div class="opts">
-        <label class="o">Bilder pro Sekunde<select id="fps"></select></label>
-        <label class="o">Farben<select id="cols"></select></label>
-        <label class="o">Bild<select id="zoom"><option value="0">So scharf wie möglich</option><option value="1">Gröber, läuft flüssiger</option></select></label>
-        <label class="o">Dateiname<input type="text" id="name" value="videos" maxlength="40" autocomplete="off"></label>
-      </div>
-      <div class="go"><button class="btn p" id="go" disabled>Umwandeln</button><button class="btn s" id="dl" disabled>Herunterladen (.zip)</button><button class="btn s" id="usb" disabled>Direkt auf den Rechner</button></div>
-      <p class="usbhint" id="usbHint">Direkt auf den Rechner (ab Start): CX II per USB anstecken, entsperren, TI-Software schließen. Geht in Chrome und Edge am Computer.</p>
-      <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+    <div>
+      <fieldset id="tool">
+        <legend class="sr">Videos und Einstellungen</legend>
+        <p class="plan"><b id="planName"></b><span id="planLim"></span><a href="#preise" id="upLink">Stufen vergleichen</a></p>
+        <details class="redeem" id="redeemBox"><summary>Freischalt-Code einlösen</summary>
+          <form id="codeForm"><input type="text" id="code" name="code" placeholder="RK-PLUS-ABCD-EFGH" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="Freischalt-Code" aria-describedby="codeMsg"><button class="taste hell" id="redeem">Einlösen</button><p id="codeMsg" role="alert"></p></form></details>
+        <div class="doc" id="doc">
+          <div class="docbar"><label for="name">Dateiname</label><input type="text" id="name" name="dateiname" value="videos" maxlength="40" autocomplete="off" spellcheck="false"><span>.tns</span></div>
+          <ul id="list" aria-label="Deine Videos, in der Reihenfolge am Rechner"></ul>
+          <label class="drop" id="drop" for="file"><strong id="dropT">Videos hier hineinziehen</strong><span id="dropS">oder anklicken und auswählen: mp4, mov, webm, mkv</span>
+            <input type="file" id="file" class="sr" accept="video/*,.mkv" multiple></label>
+        </div>
+        <div class="opts">
+          <label>Bilder pro Sekunde<select id="fps" name="fps"></select></label>
+          <label>Farben<select id="cols" name="farben"></select></label>
+          <label>Bild<select id="zoom" name="bild"><option value="0">Scharf</option><option value="1">Gröber, läuft flüssiger</option></select></label>
+        </div>
+        <button class="taste rot" id="go" disabled>Umwandeln</button>
+      </fieldset>
+      <div class="bar" id="bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" hidden><i id="prog"></i></div>
       <p id="msg" role="status"></p>
-      <div class="result" id="result"><div class="meter"><span id="memTxt"></span><div><i id="memI"></i></div></div></div>
+      <div id="result" hidden>
+        <div class="meter"><span id="memTxt"></span><div><i id="memI"></i></div></div>
+        <div class="go"><button class="taste hell" id="dl">Herunterladen (.zip)</button><button class="taste hell" id="usb">Direkt auf den Rechner</button></div>
+        <p class="klein">Für den direkten Weg: CX&nbsp;II per USB anstecken, entsperren und die TI-Software schließen. Das geht in Chrome und Edge am Computer.</p>
+      </div>
     </div>
-    <div class="side"><div id="appStage"></div><p id="appHint">Nach dem Umwandeln laufen deine Videos hier. Klick auf den Rechner und nimm ▲ ▼.</p></div>
+    <div class="side"><div id="appStage"></div><p class="klein" id="appHint">Nach dem Umwandeln laufen deine Videos hier. <kbd>▲</kbd> <kbd>▼</kbd> wechselt, <kbd>enter</kbd> hält an.</p></div>
   </div>
 </div></section>
 
-<section class="band way" aria-labelledby="h-h"><div class="wrap">
+<section id="vergleich" aria-labelledby="h-q"><div class="wrap split">
+  <div>
+    <h2 id="h-q">Was die Farben ausmachen</h2>
+    <p class="lead">Links das Original, rechts dasselbe Bild am Rechner. Zieh den Griff und schalte die Stufen durch.</p>
+    <div class="seg" role="group" aria-label="Stufe wählen" id="seg"></div>
+    <p id="qTxt" aria-live="polite"></p>
+    <div class="farben" id="farben" aria-hidden="true"></div>
+  </div>
+  <div class="cmp" id="cmp" role="slider" tabindex="0" aria-label="Vergleich Original und Rechner" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+    <img src="orig.jpg" width="476" height="848" alt="Figur rennt vor einer riesigen Schneekugel davon, oben sitzt ein Hund">
+    <canvas id="qcv" width="119" height="212"></canvas>
+    <div class="griff"></div><span class="tag tl">Original</span><span class="tag tr">Rechner</span>
+  </div>
+</div></section>
+
+<section class="weiss" id="preise" aria-labelledby="h-p"><div class="wrap">
+  <h2 id="h-p">Preise</h2>
+  <p class="lead">Ein Bild im Streifen ist eine Sekunde Video, gezeigt in den Farben der Stufe. Bildschärfe und Anzahl der Videos sind überall gleich, du zahlst für Länge, Farben und flüssigere Bewegung.</p>
+  <ul class="stufen" id="prices"></ul>
+  <p class="klein" id="payNote"></p>
+</div></section>
+
+<section id="funktionen" aria-labelledby="h-f"><div class="wrap">
+  <h2 id="h-f">Was der Konverter kann</h2>
+  <dl class="kann">
+    <div><dt>Viele Videos, eine Datei</dt><dd>So viele du willst. Nach dem letzten geht es wieder von vorne los.</dd></div>
+    <div><dt>Reihenfolge und Startzeit</dt><dd>Du sortierst die Videos selbst und nimmst genau die Sekunden, die du brauchst.</dd></div>
+    <div><dt>Hoch und quer gemischt</dt><dd>Hochkant füllt die ganze Bildschirmhöhe, Querformat wird doppelt vergrößert.</dd></div>
+    <div><dt>Eigene Farbpalette</dt><dd>Jedes Video bekommt die Farben, die am besten zu ihm passen.</dd></div>
+    <div><dt>Flimmerfilter</dt><dd>Ruhige Flächen bleiben ruhig, das macht die Datei kleiner.</dd></div>
+    <div><dt>Vorschau vor dem Übertragen</dt><dd>Der gezeichnete Rechner spielt deine Datei so ab, wie sie gespeichert ist.</dd></div>
+    <div><dt>Speicheranzeige</dt><dd>Du siehst, wie groß die Datei wird, und bekommst ab 3&nbsp;MB eine Warnung.</dd></div>
+    <div><dt>Direkt per USB</dt><dd>Ab dem Start-Plan schickt die Seite die Datei ohne Zusatzprogramm auf den CX&nbsp;II.</dd></div>
+    <div><dt>Bleibt bei dir</dt><dd>Kein Konto, kein Upload. Deine Videos verlassen den Computer nicht.</dd></div>
+  </dl>
+</div></section>
+
+<section class="weiss" id="anleitung" aria-labelledby="h-h"><div class="wrap">
   <h2 id="h-h">Auf den Rechner bringen</h2>
-  <div class="howto">
-    <div><h3>Übertragen</h3><ol>
-      <li>ZIP öffnen, die <b>.tns</b>-Datei herausziehen.</li>
-      <li>Rechner per USB anstecken und die <b>TI-Nspire CX Student Software</b> oder <b>Computer Link</b> öffnen.</li>
-      <li>Die .tns auf den Rechner ziehen, dort öffnen. Fertig.</li></ol></div>
-    <div><h3>Tasten am Rechner</h3><ul>
-      <li><kbd>▼</kbd> <b>nächstes Video</b>, <kbd>▲</kbd> <b>voriges</b></li>
-      <li><kbd>enter</kbd> <b>Pause</b> und weiter</li>
-      <li><kbd>esc</kbd> <b>Video von vorne</b></li></ul></div>
-    <div><h3>Gut zu wissen</h3><ul>
-      <li>Kein Ton, der Rechner hat keinen Lautsprecher.</li>
-      <li>Ruckelt es: „Gröber“ wählen oder weniger Bilder pro Sekunde.</li>
-      <li>Große Dateien brauchen beim Öffnen ein paar Sekunden.</li></ul></div>
+  <div class="wege">
+    <div><h3>Per USB aus dem Browser, ab Start</h3><ol>
+      <li>TI-Software schließen, CX&nbsp;II anstecken und entsperren.</li>
+      <li>In Chrome oder Edge auf „Direkt auf den Rechner“ klicken und den Rechner auswählen.</li>
+      <li>Am Rechner unter „Meine Dokumente“ öffnen.</li></ol></div>
+    <div><h3>Mit der TI-Software, gratis</h3><ol>
+      <li>Datei herunterladen, ZIP öffnen und die .tns herausziehen.</li>
+      <li>Rechner anstecken und die TI-Nspire CX Student Software oder Computer Link starten.</li>
+      <li>Die .tns auf den Rechner ziehen und dort öffnen.</li></ol></div>
+    <div><h3>Tasten beim Abspielen</h3><ul>
+      <li><kbd>▼</kbd> <kbd>▲</kbd> nächstes und voriges Video</li>
+      <li><kbd>enter</kbd> anhalten und weiter</li>
+      <li><kbd>esc</kbd> Video von vorne</li></ul>
+      <p class="klein">Ruckelt es, nimm „Gröber“ oder weniger Bilder pro Sekunde.</p></div>
   </div>
 </div></section>
 
-<section class="band" id="faq" aria-labelledby="h-faq"><div class="wrap">
+<section id="fragen" aria-labelledby="h-faq"><div class="wrap fragen">
   <h2 id="h-faq">Häufige Fragen</h2>
-  <div class="faq">
-    <details><summary>Brauche ich Ndless oder einen Jailbreak?</summary><p>Nein. Die Datei ist ein ganz normales TI-Nspire-Dokument mit einem eingebauten Lua-Programm. Das läuft mit dem normalen Betriebssystem.</p></details>
-    <details><summary>Für welche Rechner ist das?</summary><p>Gebaut für den TI-Nspire CX II, also auch CX II-T und CX II CAS. Das Bild ist für dessen 320×240-Farbdisplay gemacht.</p></details>
-    <details><summary>Wie kommt die Datei auf den Rechner?</summary><p>Ab dem Start-Plan direkt aus dem Browser: CX II per USB anstecken, auf „Direkt auf den Rechner“ klicken, Rechner auswählen. Das geht in Chrome und Edge am Computer. Die Datei landet in „Meine Dokumente“. Gratis bekommst du die Datei als Download und ziehst sie mit der TI-Nspire-Software auf den Rechner.</p></details>
-    <details><summary>Werden meine Videos hochgeladen?</summary><p>Nein. Alles passiert in deinem Browser. Die Videos verlassen deinen Computer nicht.</p></details>
+  <div>
+    <details><summary>Brauche ich Ndless oder einen Jailbreak?</summary><p>Nein. Die Datei ist ein normales TI-Nspire-Dokument mit einem eingebauten Lua-Programm. Das läuft mit dem Betriebssystem, das schon drauf ist.</p></details>
+    <details><summary>Für welche Rechner ist das?</summary><p>Gebaut für den TI-Nspire CX&nbsp;II, also auch CX&nbsp;II-T und CX&nbsp;II-T CAS. Das Bild ist für das Farbdisplay mit 320 mal 240 Pixeln gemacht.</p></details>
+    <details><summary>Werden meine Videos hochgeladen?</summary><p>Nein. Umgewandelt wird in deinem Browser, die Videos verlassen deinen Computer nicht.</p></details>
     <details><summary>Gibt es Ton?</summary><p>Nein. Der TI-Nspire hat keinen Lautsprecher, deshalb sind die Videos stumm.</p></details>
     <details><summary>Kann ich das in Prüfungen verwenden?</summary><p>Nein, und das soll auch so sein. Im Prüfungsmodus (Press-to-Test) sperrt der Rechner eigene Dokumente.</p></details>
-    <details><summary>Wie viele Videos passen in eine Datei?</summary><p>So viele du willst, solange der Speicher reicht. Der Konverter zeigt dir vorher, wie groß die Datei wird, und warnt ab etwa 3 MB.</p></details>
-    <details><summary>Wie bekomme ich nach dem Kauf mehr?</summary><p>Direkt nach dem Bezahlen zeigt dir Stripe deinen Freischalt-Code. Den gibst du im Konverter unter „Freischalt-Code einlösen“ ein. Er bleibt in diesem Browser gespeichert.</p></details>
+    <details><summary>Wie viele Videos passen in eine Datei?</summary><p>So viele, wie der Speicher zulässt. Nach dem Umwandeln steht da, wie groß die Datei ist. Ab etwa 3&nbsp;MB kommt eine Warnung.</p></details>
+    <details><summary>Was passiert nach dem Kauf?</summary><p>Nach dem Bezahlen zeigt dir Stripe deinen Freischalt-Code. Den gibst du im Konverter unter „Freischalt-Code einlösen“ ein. Er bleibt in diesem Browser gespeichert.</p></details>
   </div>
 </div></section>
+</main>
 
-<section class="band final"><div class="wrap">
-  <h2>Mach deinen Rechner zum Kino.</h2>
-  <p class="lead">Fünf Sekunden gratis, ohne Anmeldung. Dein erstes Video ist in einer Minute auf dem Rechner.</p>
-  <a class="btn p" href="#konverter">Jetzt gratis testen</a>
-</div></section>
-
-<footer><div class="wrap">
-  <span><b style="color:var(--ink)">Rechenkino</b> · Videos für den TI-Nspire</span>
-  <span>TI-Nspire ist eine Marke von Texas Instruments. Rechenkino ist kein Produkt von Texas Instruments und steht in keiner Verbindung dazu.</span>
+<footer class="front"><div class="wrap">
+  <span class="logo" translate="no">Rechenkino</span>
+  <p>TI-Nspire ist eine Marke von Texas Instruments. Rechenkino ist kein Produkt von Texas Instruments und steht in keiner Verbindung dazu.</p>
 </div></footer>
 
-<dialog id="dlg"><h3 id="dlgT">Bezahlung kommt bald</h3><p id="dlgP"></p><button class="btn p" id="dlgOk">Verstanden</button></dialog>
+<dialog id="dlg" aria-labelledby="dlgT" aria-describedby="dlgP"><h3 id="dlgT"></h3><p id="dlgP"></p><form method="dialog"><button class="taste">Schließen</button></form></dialog>
 <div class="toast" id="toast" role="status"></div>
 
 <template id="calcT">
-  <div class="calc" tabindex="0" aria-label="Rechner-Vorschau. Pfeil hoch und runter wechselt das Video, Enter pausiert, Escape startet neu.">
-    <div class="model" aria-hidden="true"><b>TI-Nspire™ CX II-T<small>Vorschau</small></b><span>CAS</span></div>
+  <div class="calc" tabindex="0" role="group" aria-label="Rechner-Vorschau. Pfeil hoch und runter wechselt das Video, Enter hält an, Escape startet neu.">
+    <div class="model" aria-hidden="true"><b>TI-Nspire™ CX II-T</b><span>CAS</span></div>
     <div class="bezel">
-      <div class="lcd"><div class="tabbar" aria-hidden="true"><span>◂</span><span class="t1">1.1</span><span>▸</span><span class="doc">videos</span><span class="bat">RAD <i></i></span></div><canvas width="318" height="212"></canvas></div>
+      <div class="lcd"><div class="tabbar" aria-hidden="true"><span>◂</span><span class="t1">1.1</span><span>▸</span><span>videos</span><span class="bat">RAD <i></i></span></div><canvas width="318" height="212"></canvas></div>
     </div>
     <div class="kp">
       <div class="col"><button class="k" data-key="esc">esc</button><span class="k" aria-hidden="true"></span><span class="k" aria-hidden="true">tab</span></div>
-      <div class="pad"><button class="u" data-key="up" aria-label="Voriges Video">▲</button><button class="d" data-key="down" aria-label="Nächstes Video">▼</button><span class="l" aria-hidden="true" style="position:absolute;left:12%;top:50%;transform:translateY(-50%);color:#cfd5db;font-size:13px">◀</span><span aria-hidden="true" style="position:absolute;right:12%;top:50%;transform:translateY(-50%);color:#cfd5db;font-size:13px">▶</span><button class="c" data-key="enter" aria-label="Pause oder weiter">OK</button></div>
-      <div class="col"><span class="k" aria-hidden="true">on</span><span class="k" aria-hidden="true">doc</span><span class="k" aria-hidden="true">menu</span></div>
+      <div class="pad"><button class="u" data-key="up" aria-label="Voriges Video">▲</button><button class="d" data-key="down" aria-label="Nächstes Video">▼</button><span class="l" aria-hidden="true">◀</span><span class="r" aria-hidden="true">▶</span><button class="c" data-key="enter" aria-label="Anhalten oder weiter">OK</button></div>
+      <div class="col" aria-hidden="true"><span class="k">on</span><span class="k">doc</span><span class="k">menu</span></div>
     </div>
     <div class="row4" aria-hidden="true"><span class="k r">ctrl</span><span class="k">shift</span><span class="k">var</span><span class="k">del</span></div>
     <div class="lower" aria-hidden="true">
       <div class="math"><span class="k">=</span><span class="k">trig</span><span class="k">^</span><span class="k">x²</span><span class="k">eˣ</span><span class="k">10ˣ</span><span class="k">(</span><span class="k">)</span><span class="k">,</span><span class="k">π</span><span class="k">EE</span><span class="k">?!▸</span></div>
-      <div class="nums"><span class="k w">7</span><span class="k w">8</span><span class="k w">9</span><span class="k">×</span><span class="k w">4</span><span class="k w">5</span><span class="k w">6</span><span class="k">−</span><span class="k w">1</span><span class="k w">2</span><span class="k w">3</span><span class="k">+</span><span class="k w">0</span><span class="k w">.</span><span class="k w">(−)</span><span class="k">enter</span></div>
+      <div class="nums"><span class="k w">7</span><span class="k w">8</span><span class="k w">9</span><span class="k">×</span><span class="k w">4</span><span class="k w">5</span><span class="k w">6</span><span class="k">−</span><span class="k w">1</span><span class="k w">2</span><span class="k w">3</span><span class="k">+</span><span class="k w">0</span><span class="k w">.</span><span class="k w">(−)</span><button class="k" data-key="enter" tabindex="-1">enter</button></div>
     </div>
     <div class="abc" aria-hidden="true"></div>
   </div>
@@ -471,6 +437,7 @@ dialog p{color:var(--mute);margin:10px 0 20px}
 const $ = id => document.getElementById(id);
 const CFG = window.RK_CONFIG || { pay: {}, codes: {} };
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const TOUCH = matchMedia('(pointer: coarse)').matches;
 const PLANS = {
   free:  { name: 'Gratis', price: 0,  sec: 5,        fps: 8,  cols: 16 },
   start: { name: 'Start',  price: 5,  sec: 10,       fps: 10, cols: 16 },
@@ -478,276 +445,289 @@ const PLANS = {
   pro:   { name: 'Pro',    price: 20, sec: Infinity, fps: 15, cols: 64 }
 };
 const ORDER = ['free', 'start', 'plus', 'pro'];
-const secTxt = s => s === Infinity ? 'unbegrenzt' : s + ' s';
-const toast = (t => m => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(t); t = setTimeout(() => e.classList.remove('on'), 3200); })();
+const lang = s => s === Infinity ? 'beliebig lange Videos' : `Videos bis ${s} Sekunden`;
+const num = (x, d) => x.toLocaleString('de-AT', { minimumFractionDigits: d, maximumFractionDigits: d });
+const jump = id => $(id).scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });   // location.hash wirkt beim zweiten Klick nicht mehr
+const toast = (t => m => { const e = $('toast'); e.textContent = m; e.classList.add('on'); clearTimeout(t); t = setTimeout(() => e.classList.remove('on'), 4000); })();
+function dialog(titel, text) { $('dlgT').textContent = titel; $('dlgP').textContent = text; $('dlg').showModal(); }
 
-/* ---------- Rechner bauen ---------- */
+/* ---------- Rechner ---------- */
 function makeCalc(host, mini) {
   const el = $('calcT').content.firstElementChild.cloneNode(true);
   if (mini) el.classList.add('mini');
-  el.querySelector('.abc').innerHTML = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('').map(c => `<span class="k">${c}</span>`).join('') + '<span class="k">␣</span>';
+  el.querySelector('.abc').innerHTML = [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ␣'].map(c => `<span class="k">${c}</span>`).join('');
   host.append(el);
   const player = V2T.Player(el.querySelector('canvas'));
-  const press = k => { const b = el.querySelector(`[data-key="${k}"]`); if (b) { b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 140); } player[k](); };
+  const press = k => { const b = el.querySelector(`[data-key="${k}"]`); b.classList.add('on'); setTimeout(() => b.classList.remove('on'), 160); player[k](); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-key]'); if (b) press(b.dataset.key); });
   el.addEventListener('keydown', e => {
     const k = { ArrowUp: 'up', ArrowDown: 'down', Enter: 'enter', Escape: 'esc' }[e.key];
     if (k && !(k === 'enter' && e.target.tagName === 'BUTTON')) { e.preventDefault(); press(k); }
   });
-  return { el, player, boot() { const l = el.querySelector('.lcd'); l.classList.remove('boot'); void l.offsetWidth; l.classList.add('boot'); } };
+  return { el, player, press, boot() { const l = el.querySelector('.lcd'); l.classList.remove('boot'); void l.offsetWidth; l.classList.add('boot'); } };
 }
-const hero = makeCalc($('heroStage'));
-const appCalc = makeCalc($('appStage'), true);
+const hero = makeCalc($('heroStage')), appCalc = makeCalc($('appStage'), true);
 
-/* Neigung zur Maus + Ambilight in der Farbe des Videos */
-if (!RM) {
-  const st = $('heroStage'); let tx = 0, ty = 0, cx = 0, cy = 0, raf = 0;
-  hero.el.style.transform = 'translateY(40px) rotateX(18deg)'; hero.el.style.opacity = '0';
-  requestAnimationFrame(() => { hero.el.style.transition = 'transform 1.1s cubic-bezier(.2,.8,.2,1), opacity .8s'; hero.el.style.transform = 'none'; hero.el.style.opacity = '1'; setTimeout(() => { hero.el.style.transition = ''; }, 1200); });
-  const loop = () => { cx += (tx - cx) * .08; cy += (ty - cy) * .08; hero.el.style.transform = `rotateY(${cx}deg) rotateX(${cy}deg)`; raf = Math.abs(tx - cx) + Math.abs(ty - cy) > .01 ? requestAnimationFrame(loop) : 0; };
-  addEventListener('pointermove', e => { const r = st.getBoundingClientRect(); tx = Math.max(-1, Math.min(1, (e.clientX - r.left - r.width / 2) / r.width)) * 8; ty = -Math.max(-1, Math.min(1, (e.clientY - r.top - r.height / 2) / r.height)) * 6; if (!raf) raf = requestAnimationFrame(loop); }, { passive: true });
-}
-function ambient(v) {   // Durchschnittsfarbe der Palette als Licht hinter dem Rechner
-  const n = v.pal.length, c = v.pal.reduce((a, p) => [a[0] + p[0], a[1] + p[1], a[2] + p[2]], [0, 0, 0]).map(x => Math.round(x / n));
-  const m = Math.max(...c, 1), k = 200 / m;   // aufhellen, damit es leuchtet
-  document.documentElement.style.setProperty('--glow', c.map(x => Math.min(255, Math.round(x * k))).join(','));
-}
+/* Vorfuehrung: der Rechner drueckt alle 5 s selbst auf ▼, bis jemand ihn benutzt */
+let samples = [], demo = null, heroSichtbar = true;
+const demoAus = () => { clearInterval(demo); demo = null; };
+['pointerdown', 'keydown'].forEach(t => hero.el.addEventListener(t, demoAus));
 
-/* Pixel-Feld im Hintergrund: Quadrate leuchten um den Mauszeiger auf */
+/* Mosaik hinter dem Titel: das laufende Video in groben roten Pixeln */
 {
-  const cv = $('field'), ctx = cv.getContext('2d'); let W = 0, H = 0, mx = -999, my = -999, on = true, t0 = 0;
-  const size = () => { W = cv.width = cv.clientWidth; H = cv.height = cv.clientHeight; };
-  new ResizeObserver(size).observe(cv);
-  cv.parentElement.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }, { passive: true });
-  new IntersectionObserver(es => { on = es[0].isIntersecting; if (on) requestAnimationFrame(draw); }).observe(cv);
-  function draw(t) {
-    if (!on) return; ctx.clearRect(0, 0, W, H);
-    const g = getComputedStyle(document.documentElement).getPropertyValue('--glow'), s = 22;
-    for (let y = 0; y < H; y += s) for (let x = 0; x < W; x += s) {
-      const d = Math.hypot(x - mx, y - my), wave = RM ? 0 : (Math.sin(x * .02 + y * .015 + t / 900) + 1) * .025;
-      const a = Math.max(0, .5 - d / 380) + wave;
-      if (a > .01) { ctx.fillStyle = `rgba(${g},${a.toFixed(3)})`; ctx.fillRect(x + 2, y + 2, s - 4, s - 4); }
+  const cv = $('field'), ctx = cv.getContext('2d'), src = hero.el.querySelector('canvas');
+  const klein = document.createElement('canvas'), kc = klein.getContext('2d', { willReadFrequently: true });
+  let ruhig = null;
+  const tick = () => {
+    const v = samples[hero.player.index]; if (!v || !heroSichtbar || document.hidden) return;
+    const c = Math.max(8, Math.ceil(cv.clientWidth / 48)), r = Math.max(8, Math.ceil(cv.clientHeight / 48));
+    if (cv.width !== c || cv.height !== r) { cv.width = klein.width = c; cv.height = klein.height = r; ruhig = null; }
+    const w = v.W * v.z, h = v.H * v.z, sh = Math.min(h, w * r / c), sw = sh * c / r;
+    kc.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, c, r);
+    const d = kc.getImageData(0, 0, c, r), p = d.data; ruhig ||= new Float32Array(c * r).fill(-1);
+    for (let i = 0; i < ruhig.length; i++) {
+      const l = (p[i * 4] * .3 + p[i * 4 + 1] * .59 + p[i * 4 + 2] * .11) / 255, a = ruhig[i] = ruhig[i] < 0 ? l : ruhig[i] + (l - ruhig[i]) * .09;
+      p[i * 4] = 142 + a * 58; p[i * 4 + 1] = 18 + a * 17; p[i * 4 + 2] = 14 + a * 15; p[i * 4 + 3] = 255;   // bleibt dunkel genug fuer weisse Schrift
     }
-    if (!RM) requestAnimationFrame(draw);
-  }
-  requestAnimationFrame(draw);
+    ctx.putImageData(d, 0, 0);
+  };
+  new IntersectionObserver(es => { heroSichtbar = es[0].isIntersecting; }).observe(cv);
+  if (RM) hero.mosaik = tick; else setInterval(tick, 80);
 }
 
 /* ---------- Beispiele ---------- */
-let samples = [];
-const dots = $('dots');
 hero.player.onchange = (i, n, v) => {
-  $('nowName').textContent = v.name; ambient(v);
-  dots.innerHTML = Array.from({ length: n }, (_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('');
+  $('nowName').textContent = v.name; hero.mosaik?.();
   document.querySelectorAll('.card').forEach((c, k) => c.setAttribute('aria-current', String(k === i)));
 };
-appCalc.player.onchange = (i, n, v) => { if (v.mine) $('appHint').textContent = `${v.name}: ${i + 1} von ${n}. Klick auf den Rechner und nimm ▲ ▼.`; };
-async function loadSamples() {
-  const r = await fetch('samples.json'); const total = +r.headers.get('content-length') || 0;
-  const rd = r.body.getReader(), parts = []; let got = 0;
-  for (;;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $('loading').textContent = `Beispiele werden geladen … ${(got / 1e6).toFixed(1).replace('.', ',')} MB${total ? ' von ' + (total / 1e6).toFixed(1).replace('.', ',') : ''}`; }
-  samples = JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()));
-  hero.player.set(samples); hero.boot();
-  appCalc.player.set(samples, 1);
-  renderReel(); renderStack();
+appCalc.player.onchange = (i, n, v) => { if (v.mine) $('appHint').textContent = `${v.name}, Video ${i + 1} von ${n}`; };
+
+// Ein Beispiel als kleines Canvas, das Bild fuer Bild weiterlaeuft
+function clip(v) {
+  const cv = document.createElement('canvas'); cv.width = v.W; cv.height = v.H;
+  const ctx = cv.getContext('2d'), img = ctx.createImageData(v.W, v.H), out = new Uint32Array(img.data.buffer);
+  const pal = v.pal.map(([r, g, b]) => (255 << 24 | b << 16 | g << 8 | r) >>> 0), px = new Uint8Array(v.W * v.H); let f = 0;
+  const step = (n = 1) => { while (n--) { if (f >= v.codes.length) { px.fill(0); f = 0; } V2T.decode(px, v.codes[f++]); } for (let i = 0; i < px.length; i++) out[i] = pal[px[i]]; ctx.putImageData(img, 0, 0); };
+  return { cv, step };
 }
-function frameCanvas(cv, v, upto) {   // zeichnet Bild "upto" eines Beispiels in ein kleines Canvas
-  const px = new Uint8Array(v.W * v.H); for (let i = 0; i <= upto; i++) V2T.decode(px, v.codes[i]);
-  cv.width = v.W; cv.height = v.H; const c = cv.getContext('2d'), img = c.createImageData(v.W, v.H);
-  px.forEach((p, i) => { const q = v.pal[p]; img.data.set([q[0], q[1], q[2], 255], i * 4); }); c.putImageData(img, 0, 0);
+async function loadSamples() {
+  const r = await fetch('samples.json'); if (!r.ok) throw new Error('Fehler ' + r.status);
+  samples = await r.json();
+  $('loading').hidden = true; renderReel();
+  hero.player.set(samples); hero.boot(); appCalc.player.set(samples, 1);
+  if (RM) { hero.player.enter(); appCalc.player.enter(); }
+  else demo = setInterval(() => { if (heroSichtbar && !document.hidden) hero.press('down'); }, 5000);
 }
 function renderReel() {
-  const reel = $('reel'); reel.innerHTML = '';
-  samples.forEach((v, i) => {
-    const b = document.createElement('button'); b.className = 'card'; b.setAttribute('aria-current', String(i === 0));
-    const cv = document.createElement('canvas'), t = document.createElement('b'), s = document.createElement('span');
-    t.textContent = v.name; s.textContent = `${v.codes.length / v.fps} s · ${v.W}×${v.H} · ${v.pal.length} Farben`;
-    b.append(cv, t, s); reel.append(b); frameCanvas(cv, v, 20);
-    let tm = null, f = 0; const px = new Uint8Array(v.W * v.H);
-    const play = () => { if (RM || tm) return; px.fill(0); f = 0; tm = setInterval(() => { if (f >= v.codes.length) { px.fill(0); f = 0; } V2T.decode(px, v.codes[f++]); const c = cv.getContext('2d'), img = c.createImageData(v.W, v.H); px.forEach((p, k) => { const q = v.pal[p]; img.data.set([q[0], q[1], q[2], 255], k * 4); }); c.putImageData(img, 0, 0); }, 1000 / v.fps); };
-    const stop = () => { clearInterval(tm); tm = null; };
-    b.addEventListener('pointerenter', play); b.addEventListener('pointerleave', stop); b.addEventListener('focus', play); b.addEventListener('blur', stop);
-    b.addEventListener('click', () => { hero.player.go(i); hero.boot(); $('top').scrollIntoView({ behavior: RM ? 'auto' : 'smooth' }); });
+  const reel = $('reel'), clips = samples.map((v, i) => {
+    const li = document.createElement('li'), b = document.createElement('button'), t = document.createElement('b'), c = clip(v);
+    li.style.setProperty('--ar', (v.W / v.H).toFixed(4)); b.className = 'card'; t.textContent = v.name; b.append(c.cv, t); li.append(b); reel.append(li); c.step(24);
+    b.onclick = () => { demoAus(); hero.player.go(i); hero.boot(); jump('top'); };
+    return c;
   });
-}
-$('rl').onclick = () => $('reel').scrollBy({ left: -440, behavior: 'smooth' });
-$('rr').onclick = () => $('reel').scrollBy({ left: 440, behavior: 'smooth' });
-
-/* Kartenstapel in "Scrollen wie im Feed": schiebt sich alle 2 s weiter */
-function renderStack() {
-  const st = $('stack'); st.innerHTML = '';
-  const cards = samples.slice(0, 4).map(v => { const d = document.createElement('div'), cv = document.createElement('canvas'); frameCanvas(cv, v, 25); d.style.background = `url(${cv.toDataURL()}) center/cover`; d.style.imageRendering = 'pixelated'; st.append(d); return d; });
-  let k = 0;
-  const lay = () => cards.forEach((d, i) => { const p = (i - k + cards.length) % cards.length; d.style.transform = `translateX(-50%) translateY(${p * 14}px) scale(${1 - p * .07})`; d.style.zIndex = 10 - p; d.style.opacity = p > 2 ? 0 : 1 - p * .25; });
-  lay(); if (!RM) setInterval(() => { k = (k + 1) % cards.length; lay(); }, 2000);
+  let sichtbar = false, an = !RM;
+  new IntersectionObserver(es => { sichtbar = es[0].isIntersecting; }).observe(reel);
+  setInterval(() => { if (an && sichtbar && !document.hidden) clips.forEach(c => c.step()); }, 1000 / samples[0].fps);
+  const h = $('halt'), txt = () => { h.textContent = an ? 'Videos anhalten' : 'Videos abspielen'; };
+  h.hidden = false; h.onclick = () => { an = !an; txt(); }; txt();
 }
 
-/* ---------- Qualitaetsvergleich ---------- */
-let qPlan = 'plus', qFrames = null;
-const qImg = new Image(); qImg.src = 'orig.jpg';
-qImg.onload = () => { const c = new OffscreenCanvas(119, 212).getContext('2d'); c.imageSmoothingQuality = 'high'; c.drawImage(qImg, 0, 0, 119, 212); const d = c.getImageData(0, 0, 119, 212).data, rgb = new Uint8Array(119 * 212 * 3); for (let p = 0, q = 0; p < d.length; p += 4, q += 3) { rgb[q] = d[p]; rgb[q + 1] = d[p + 1]; rgb[q + 2] = d[p + 2]; } qFrames = [rgb]; renderQ(); };
+/* ---------- Bild in den Farben einer Stufe zeichnen (Vergleich + Filmstreifen) ---------- */
+function pixel(img, x, y, sw, sh, w, h) {
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const g = c.getContext('2d'); g.imageSmoothingQuality = 'high'; g.drawImage(img, x, y, sw, sh, 0, 0, w, h);
+  const d = g.getImageData(0, 0, w, h).data, rgb = new Uint8Array(w * h * 3);
+  for (let p = 0, q = 0; p < d.length; p += 4, q += 3) { rgb[q] = d[p]; rgb[q + 1] = d[p + 1]; rgb[q + 2] = d[p + 2]; }
+  return rgb;
+}
+function male(ctx, rgb, w, h, pal, lut, x = 0) {
+  const img = ctx.createImageData(w, h);
+  for (let i = 0; i < w * h; i++) { const q = pal[lut[(rgb[i * 3] >> 3) * 1024 + (rgb[i * 3 + 1] >> 3) * 32 + (rgb[i * 3 + 2] >> 3)]]; img.data.set([q[0], q[1], q[2], 255], i * 4); }
+  ctx.putImageData(img, x, 0);
+}
+const bild = (src, fn) => { const i = new Image(); i.onload = () => fn(i); i.src = src; };
+
+/* ---------- Vergleich ---------- */
+let qPlan = 'free', qBild = null;
+bild('orig.jpg', i => { qBild = pixel(i, 0, 0, i.naturalWidth, i.naturalHeight, 119, 212); renderQ(); });
 function renderQ() {
   const p = PLANS[qPlan];
-  $('qCols').textContent = p.cols; $('qFps').textContent = p.fps; $('qSec').textContent = secTxt(p.sec);
+  $('qTxt').textContent = `${p.name}: ${p.cols} Farben, ${p.fps} Bilder pro Sekunde, ${lang(p.sec)}.`;
   document.querySelectorAll('#seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.p === qPlan)));
-  if (!qFrames) return;
-  const [pal, lut] = V2T.palette(qFrames, p.cols), f = qFrames[0], c = $('qcv').getContext('2d'), img = c.createImageData(119, 212);
-  for (let i = 0; i < 119 * 212; i++) { const r = f[i * 3], g = f[i * 3 + 1], b = f[i * 3 + 2], q = pal[lut[(r >> 3) * 1024 + (g >> 3) * 32 + (b >> 3)]]; img.data.set([q[0], q[1], q[2], 255], i * 4); }
-  c.putImageData(img, 0, 0);
+  if (!qBild) return;
+  const [pal, lut] = V2T.palette([qBild], p.cols);
+  male($('qcv').getContext('2d'), qBild, 119, 212, pal, lut);
+  const hell = c => c[0] * .3 + c[1] * .59 + c[2] * .11;
+  $('farben').innerHTML = [...pal].sort((a, b) => hell(a) - hell(b)).map((c, i) => `<i style="background:rgb(${c});animation-delay:${i * 8}ms"></i>`).join('');
 }
-$('seg').innerHTML = ORDER.map(k => `<button data-p="${k}" aria-pressed="false">${PLANS[k].name}</button>`).join('');
+$('seg').innerHTML = ORDER.map(k => `<button data-p="${k}">${PLANS[k].name}</button>`).join('');
 $('seg').onclick = e => { const b = e.target.closest('button'); if (b) { qPlan = b.dataset.p; renderQ(); } };
 renderQ();
 {
   const cmp = $('cmp'); let drag = false;
-  const set = v => { v = Math.max(0, Math.min(100, v)); cmp.style.setProperty('--cut', v + '%'); cmp.setAttribute('aria-valuenow', Math.round(v)); };
+  const set = v => { v = Math.max(0, Math.min(100, v)); cmp.style.setProperty('--cut', v + '%'); cmp.setAttribute('aria-valuenow', Math.round(v)); cmp.setAttribute('aria-valuetext', `${Math.round(v)} Prozent Original`); };
   const at = e => { const r = cmp.getBoundingClientRect(); set((e.clientX - r.left) / r.width * 100); };
   cmp.addEventListener('pointerdown', e => { drag = true; cmp.setPointerCapture(e.pointerId); at(e); });
   cmp.addEventListener('pointermove', e => drag && at(e));
-  cmp.addEventListener('pointerup', () => drag = false);
-  cmp.addEventListener('keydown', e => { const v = +cmp.getAttribute('aria-valuenow'); if (e.key === 'ArrowLeft') { set(v - 5); e.preventDefault(); } if (e.key === 'ArrowRight') { set(v + 5); e.preventDefault(); } });
-  // einmaliger Auftritt: Regler wischt beim ersten Sichtkontakt einmal durch
-  new IntersectionObserver((es, ob) => { if (!es[0].isIntersecting) return; ob.disconnect(); if (RM) return; const t0 = performance.now(); const an = t => { const k = Math.min(1, (t - t0) / 1600); set(50 + Math.sin(k * Math.PI * 2) * 38 * (1 - k)); if (k < 1) requestAnimationFrame(an); }; requestAnimationFrame(an); }, { threshold: .5 }).observe(cmp);
-}
-
-/* ---------- Bewegungen beim Hineinscrollen: Linie, Speicherbalken, Laengenbalken ---------- */
-new IntersectionObserver((es, ob) => es.forEach(e => { if (!e.isIntersecting) return; ob.unobserve(e.target); e.target.dispatchEvent(new Event('seen')); }), { threshold: .4 })
-  .observe(document.querySelector('.track'));
-document.querySelector('.track').addEventListener('seen', () => { const l = $('trackLine'); l.style.transition = RM ? 'none' : 'stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1)'; l.style.strokeDashoffset = 0; });
-{
-  const ob = new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { o.unobserve(e.target); e.target.dataset.w && (e.target.style.width = e.target.dataset.w); } }), { threshold: .5 });
-  $('memBar').dataset.w = '38%'; ob.observe($('memBar'));
-  window.__grow = el => ob.observe(el);
+  ['pointerup', 'pointercancel'].forEach(t => cmp.addEventListener(t, () => { drag = false; }));
+  cmp.addEventListener('keydown', e => {
+    const v = +cmp.getAttribute('aria-valuenow'), n = { ArrowLeft: v - 5, ArrowDown: v - 5, ArrowRight: v + 5, ArrowUp: v + 5, Home: 0, End: 100 }[e.key];
+    if (n !== undefined) { set(n); e.preventDefault(); }
+  });
+  // einmaliger Auftritt: der Griff wischt beim ersten Sichtkontakt einmal durch
+  new IntersectionObserver((es, ob) => {
+    if (!es[0].isIntersecting) return; ob.disconnect(); if (RM) return;
+    const t0 = performance.now(), an = t => { if (drag) return; const k = Math.min(1, (t - t0) / 1600); set(50 + Math.sin(k * Math.PI * 2) * 38 * (1 - k)); if (k < 1) requestAnimationFrame(an); };
+    requestAnimationFrame(an);
+  }, { threshold: .5 }).observe(cmp);
 }
 
 /* ---------- Preise ---------- */
-const PERKS = {
-  free: ['Videos bis 5 Sekunden', '8 Bilder pro Sekunde', '16 Farben', 'Beliebig viele Videos pro Datei', 'Ohne Anmeldung', 'Datei zum Herunterladen'],
-  start: ['Videos bis 10 Sekunden', '10 Bilder pro Sekunde', '16 Farben', 'Beliebig viele Videos pro Datei', 'Direkt per USB auf den Rechner', 'Doppelt so lange wie Gratis'],
-  plus: ['Videos bis 15 Sekunden', '12 Bilder pro Sekunde', '32 Farben', 'Beliebig viele Videos pro Datei', 'Direkt per USB auf den Rechner', 'Ideal für TikToks und Shorts'],
-  pro: ['Unbegrenzte Videolänge', '15 Bilder pro Sekunde', '64 Farben, die volle Qualität', 'Beliebig viele Videos pro Datei', 'Direkt per USB auf den Rechner', 'Alles auf Maximum']
-};
-const perDay = p => p.price ? `nur ${String(Math.round(p.price / 30 * 100))} Cent am Tag` : 'für immer gratis';
+const payUrl = k => { const u = (CFG.pay || {})[k]; return /^https:\/\//.test(u || '') ? u : ''; };
+const kaufbar = ORDER.some(payUrl);
 $('prices').innerHTML = ORDER.map(k => {
-  const p = PLANS[k], hot = k === 'plus', w = p.sec === Infinity ? 100 : p.sec / 15 * 85;
-  return `<div class="plan${hot ? ' hot' : ''}">${hot ? '<span class="badge">Am beliebtesten</span>' : k === 'pro' ? '<span class="badge w">Alles unbegrenzt</span>' : ''}
-    <div><h3>${p.name}</h3><div class="price"><b>${p.price} €</b><span>${p.price ? '/ Monat' : ''}</span></div><div class="perday">${perDay(p)}</div></div>
-    <div class="lenbar"><small>Videolänge: ${secTxt(p.sec)}</small><div><i data-w="${w}%"></i></div></div>
-    <ul>${PERKS[k].map(x => `<li>${x}</li>`).join('')}</ul>
-    <button class="btn ${hot ? 'p' : 's'}" data-buy="${k}">${k === 'free' ? 'Gratis starten' : p.name + ' holen'}</button></div>`;
+  const p = PLANS[k], n = Math.min(20, p.sec);
+  const knopf = k === 'free' ? '<a class="taste" href="#konverter">Gratis ausprobieren</a>'
+    : payUrl(k) ? `<a class="taste${k === 'plus' ? ' rot' : ''}" data-buy="${k}" target="_blank" rel="noopener">${p.name} kaufen</a>`
+    : `<button class="taste${k === 'plus' ? ' rot' : ''}" data-bald="${k}">Kommt bald<span class="sr">: ${p.name}</span></button>`;
+  return `<li class="stufe">
+    <div><h3>${p.name}${k === 'plus' ? '<span class="tipp">Tipp für TikToks</span>' : ''}</h3><p class="preis">${p.price ? `<b>${p.price} €</b><small>im Monat,<br>${Math.round(p.price / 30 * 100)} Cent am Tag</small>` : '<b>0 €</b><small>für immer,<br>ohne Anmeldung</small>'}</p></div>
+    <ul class="werte"><li>${p.sec === Infinity ? 'Beliebig lange Videos' : `Bis ${p.sec} Sekunden pro Video`}</li><li>${p.fps} Bilder pro Sekunde</li><li>${p.cols} Farben</li><li>${p.price ? 'Herunterladen oder direkt per USB' : 'Herunterladen'}</li></ul>
+    ${knopf}
+    <div class="film${p.sec === Infinity ? ' endlos' : ''}${RM ? '' : ' warte'}" data-k="${k}" aria-hidden="true">${Array.from({ length: n }, (_, i) => `<i style="--i:${i};background-position:${(i / 19 * 100).toFixed(3)}% 0"></i>`).join('')}</div></li>`;
 }).join('');
-document.querySelectorAll('.lenbar i').forEach(i => window.__grow(i));
-const ROWS = [['Videolänge', p => secTxt(p.sec)], ['Bilder pro Sekunde', p => p.fps], ['Farben', p => p.cols], ['Videos pro Datei', () => 'beliebig'], ['Bildschärfe', () => 'voll'], ['Direkt auf den Rechner (USB)', p => p.price ? 'ja' : 'nur Download'], ['Preis', p => p.price ? p.price + ' € / Monat' : 'gratis']];
-$('cmpTable').innerHTML = `<thead><tr><th></th>${ORDER.map(k => `<th>${PLANS[k].name}</th>`).join('')}</tr></thead><tbody>${ROWS.map(([n, f]) => `<tr><td>${n}</td>${ORDER.map(k => `<td>${f(PLANS[k])}</td>`).join('')}</tr>`).join('')}</tbody>`;
+document.querySelectorAll('[data-buy]').forEach(a => { a.href = payUrl(a.dataset.buy); });
+$('payNote').textContent = kaufbar
+  ? 'Preise pro Monat, bezahlt wird über Stripe. Danach siehst du deinen Freischalt-Code und löst ihn oben im Konverter ein.'
+  : 'Start, Plus und Pro kannst du noch nicht kaufen, die Bezahlung wird gerade eingerichtet. Gratis läuft schon jetzt.';
 $('prices').addEventListener('click', e => {
-  const b = e.target.closest('[data-buy]'); if (!b) return; const k = b.dataset.buy;
-  if (k === 'free') { location.hash = 'konverter'; return; }
-  const url = (CFG.pay || {})[k];
-  if (url && /^https:\/\//.test(url)) { window.open(url, '_blank', 'noopener') || (location.href = url); return; }
-  $('dlgT').textContent = `${PLANS[k].name} gibt es bald`;
-  $('dlgP').textContent = 'Die Online-Bezahlung ist noch nicht eingerichtet.' + (CFG.kontakt ? ' Schreib an ' + CFG.kontakt + ', dann bekommst du deinen Freischalt-Code.' : ' Bis dahin kannst du alles gratis ausprobieren.');
-  $('dlg').showModal();
+  const b = e.target.closest('[data-bald]'); if (!b) return;
+  dialog(`${PLANS[b.dataset.bald].name} kommt bald`, CFG.kontakt ? `Die Online-Bezahlung ist noch nicht eingerichtet. Schreib an ${CFG.kontakt}, dann bekommst du deinen Freischalt-Code.` : 'Die Online-Bezahlung ist noch nicht eingerichtet. Bis dahin kannst du den Konverter gratis benutzen.');
 });
-$('dlgOk').onclick = () => $('dlg').close();
+bild('streifen.jpg', img => document.querySelectorAll('.film').forEach(el => {
+  const p = PLANS[el.dataset.k], n = el.children.length, fr = Array.from({ length: n }, (_, i) => pixel(img, i * 60, 0, 60, 107, 60, 107));
+  const [pal, lut] = V2T.palette(fr, p.cols), c = document.createElement('canvas'); c.width = 1200; c.height = 107;
+  fr.forEach((f, i) => male(c.getContext('2d'), f, 60, 107, pal, lut, i * 60));
+  const url = `url(${c.toDataURL()})`; for (const i of el.children) i.style.backgroundImage = url;
+}));
+if (!RM) { const ob = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { ob.unobserve(e.target); e.target.classList.replace('warte', 'lauf'); } }), { threshold: .3 }); document.querySelectorAll('.film').forEach(f => ob.observe(f)); }
 
 /* ---------- Stufe + Freischalt-Codes ---------- */
 let plan = 'free';
 try { const s = JSON.parse(localStorage.getItem('rk-plan') || 'null'); if (s && PLANS[s.plan] && CFG.codes?.[s.hash] === s.plan) plan = s.plan; } catch {}
 async function sha(t) { const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t.trim().toUpperCase())); return [...new Uint8Array(h)].map(x => x.toString(16).padStart(2, '0')).join(''); }
-$('redeem').onclick = async () => {
+$('codeForm').onsubmit = async e => {
+  e.preventDefault();
   const h = await sha($('code').value), p = (CFG.codes || {})[h];
-  if (!p || !PLANS[p]) { toast('Dieser Code ist nicht gültig. Prüf die Schreibweise.'); return; }
+  if (!p || !PLANS[p]) { $('codeMsg').textContent = 'Dieser Code ist nicht gültig. Vergleich ihn mit dem auf der Bestätigungsseite.'; $('code').focus(); return; }
   plan = p; try { localStorage.setItem('rk-plan', JSON.stringify({ plan: p, hash: h })); } catch {}
-  $('code').value = ''; $('redeemBox').open = false; applyPlan(); usbBtn(); toast(`${PLANS[p].name} ist freigeschaltet.`);
+  $('code').value = ''; $('codeMsg').textContent = ''; $('redeemBox').open = false; applyPlan(); dirty(); toast(`${PLANS[p].name} ist freigeschaltet.`);
 };
 function applyPlan() {
   const p = PLANS[plan];
   $('planName').textContent = 'Dein Plan: ' + p.name;
-  $('planLim').textContent = `Videos bis ${secTxt(p.sec)}, ${p.fps} Bilder pro Sekunde, ${p.cols} Farben`;
+  $('planLim').textContent = `${lang(p.sec)}, ${p.fps} Bilder pro Sekunde, ${p.cols} Farben`;
   $('upLink').hidden = plan === 'pro';
-  const opt = (sel, vals, max, unit) => { const cur = +sel.value || max; sel.innerHTML = vals.map(v => { const need = ORDER.find(k => PLANS[k][unit] >= v); return `<option value="${v}" ${v > max ? 'disabled' : ''}>${v}${v > max ? ' (ab ' + PLANS[need].name + ')' : ''}</option>`; }).join(''); sel.value = String(Math.min(cur, max)); };
-  opt($('fps'), [6, 8, 10, 12, 15], p.fps, 'fps'); opt($('cols'), [16, 32, 64], p.cols, 'cols');
-  $('fps').value = String(p.fps); $('cols').value = String(p.cols);
+  const opt = (sel, vals, unit) => { sel.innerHTML = vals.map(v => `<option value="${v}"${v > p[unit] ? ' disabled' : ''}>${v}${v > p[unit] ? ` (ab ${PLANS[ORDER.find(k => PLANS[k][unit] >= v)].name})` : ''}</option>`).join(''); sel.value = String(p[unit]); };
+  opt($('fps'), [6, 8, 10, 12, 15], 'fps'); opt($('cols'), [16, 32, 64], 'cols');
+  $('usb').innerHTML = 'Direkt auf den Rechner' + (plan === 'free' ? ' (ab Start)' : '');
 }
-applyPlan();
 
 /* ---------- Konverter ---------- */
-let items = [], result = null, PLAYER = null;
-const playerP = fetch('player.lua').then(r => { if (!r.ok) throw new Error('player.lua fehlt'); return r.text(); }).then(t => PLAYER = t);
-const fmtMB = b => (b / 1e6).toFixed(2).replace('.', ',') + ' MB';
+let items = [], result = null, busy = false;
+const playerP = fetch('player.lua').then(r => { if (!r.ok) throw new Error('player.lua fehlt'); return r.text(); });
+playerP.catch(() => {});   // gemeldet wird es beim Umwandeln
+const fmtMB = b => num(b / 1e6, 2) + ' MB';
+const viele = n => n === 1 ? '1 Video' : n + ' Videos';
 const msg = (t, warn) => { $('msg').textContent = t; $('msg').className = warn ? 'warn' : ''; };
 function renderList() {
-  $('empty').hidden = items.length > 0;
   $('list').innerHTML = items.map((it, i) => `<li><span class="nr">${i + 1}</span><span class="nm"></span><span class="act">
-    <label>Start <input type="number" min="0" step="1" value="${it.start}" data-i="${i}" aria-label="Startzeit in Sekunden"></label>
-    <button class="ib" data-a="up" data-i="${i}" aria-label="Nach oben">▲</button><button class="ib" data-a="down" data-i="${i}" aria-label="Nach unten">▼</button><button class="ib" data-a="del" data-i="${i}" aria-label="Entfernen">✕</button></span></li>`).join('');
-  [...$('list').querySelectorAll('.nm')].forEach((el, i) => { el.textContent = items[i].file.name; const s = document.createElement('span'); s.className = 'st2'; s.textContent = items[i].st; el.append(s); });
+    <label>ab Sekunde <input type="number" min="0" step="0.5" inputmode="decimal" value="${it.start}" data-i="${i}" name="start${i}"></label>
+    <button class="ib" type="button" data-a="up" data-i="${i}"${i ? '' : ' disabled'} aria-label="Nach oben">▲</button><button class="ib" type="button" data-a="down" data-i="${i}"${i < items.length - 1 ? '' : ' disabled'} aria-label="Nach unten">▼</button><button class="ib" type="button" data-a="del" data-i="${i}" aria-label="Entfernen">✕</button></span></li>`).join('');
+  $('list').querySelectorAll('.nm').forEach((el, i) => { const s = document.createElement('span'); el.textContent = el.title = items[i].file.name; el.append(s); });
+  renderStatus();
+  $('doc').classList.toggle('voll', items.length > 0);
+  $('dropT').textContent = items.length ? 'Weitere Videos hinzufügen' : TOUCH ? 'Videos auswählen' : 'Videos hier hineinziehen';
   $('go').disabled = !items.length;
 }
-const dirty = () => { result = null; $('dl').disabled = true; usbBtn(); $('result').classList.remove('on'); };
+// Nur die Statuszeilen: die Liste neu zu bauen wuerde beim Tippen den Fokus wegnehmen
+function renderStatus() { $('list').querySelectorAll('.nm > span').forEach((s, i) => { s.className = 'st2' + (items[i].fehler ? ' fehler' : ''); s.textContent = items[i].st; }); }
+// Jede Aenderung macht die fertige Datei ungueltig, sonst laedt man die alte herunter
+function dirty() {
+  if (!result) return;
+  result = null; $('result').hidden = true; items.forEach(it => { it.st = 'bereit'; it.fehler = false; }); renderStatus(); msg('Geändert. Klick nochmal auf „Umwandeln“.');
+}
 $('list').addEventListener('click', e => {
-  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i;
-  if (b.dataset.a === 'del') items.splice(i, 1);
-  else { const j = b.dataset.a === 'up' ? i - 1 : i + 1; if (j < 0 || j >= items.length) return; [items[i], items[j]] = [items[j], items[i]]; }
-  dirty(); renderList();
+  const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, a = b.dataset.a, j = a === 'up' ? i - 1 : i + 1;
+  if (a === 'del') items.splice(i, 1); else [items[i], items[j]] = [items[j], items[i]];
+  dirty(); renderList(); if (!items.length) msg('');
+  const z = a === 'del' ? $('list').querySelector(`[data-a=del][data-i="${Math.min(i, items.length - 1)}"]`) : $('list').querySelector(`[data-a=${a}][data-i="${j}"]:not(:disabled)`) || $('list').querySelector(`[data-i="${j}"]:not(:disabled):not(input)`);
+  (z || $('file')).focus();
 });
-$('list').addEventListener('change', e => { if (e.target.matches('input')) { items[+e.target.dataset.i].start = Math.max(0, +e.target.value || 0); dirty(); } });
+$('list').addEventListener('input', e => { items[+e.target.dataset.i].start = Math.max(0, +e.target.value || 0); dirty(); });
+['fps', 'cols', 'zoom'].forEach(id => $(id).addEventListener('change', dirty));
 function addFiles(fl) {
-  let n = 0;
-  for (const f of fl) if (/^video\//.test(f.type) || /\.(gif|mp4|mov|webm|mkv|m4v|avi)$/i.test(f.name)) { items.push({ file: f, st: 'bereit', start: 0 }); n++; }
-  dirty(); renderList();
-  msg(n ? `${items.length} Video${items.length > 1 ? 's' : ''} in der Liste.` : 'Das war kein Video. Erlaubt sind mp4, mov, webm, gif und mkv.', !n);
+  if (busy) { toast('Warte, bis das Umwandeln fertig ist.'); return; }
+  const neu = [...fl].filter(f => /^video\//.test(f.type) || /\.(mp4|mov|webm|mkv|m4v|avi)$/i.test(f.name));
+  if (neu.length) { dirty(); items.push(...neu.map(file => ({ file, st: 'bereit', start: 0 }))); renderList(); }
+  const weg = fl.length - neu.length;
+  msg((neu.length ? `${viele(items.length)} in der Liste.` : '') + (weg ? ` ${weg === 1 ? 'Eine Datei war' : weg + ' Dateien waren'} kein Video. Erlaubt sind mp4, mov, webm und mkv.` : ''), weg > 0);
 }
 $('file').onchange = e => { addFiles(e.target.files); e.target.value = ''; };
-const drop = $('drop');
-['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.add('over'); }));
-['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); drop.classList.remove('over'); }));
-drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
-try { const n = localStorage.getItem('rk-name'); if (n) $('name').value = n; } catch {}
+{
+  const drop = $('doc');
+  ['dragenter', 'dragover'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); $('drop').classList.add('over'); }));
+  ['dragleave', 'drop'].forEach(t => drop.addEventListener(t, e => { e.preventDefault(); $('drop').classList.remove('over'); }));
+  drop.addEventListener('drop', e => addFiles(e.dataTransfer.files));
+}
+try { $('name').value = localStorage.getItem('rk-name') || 'videos'; } catch {}
 $('name').addEventListener('change', () => { try { localStorage.setItem('rk-name', $('name').value); } catch {} });
+const dateiname = () => $('name').value.trim().replace(/[^\w\-äöüÄÖÜß ]/g, '') || 'videos';
 
 async function convert() {
+  if (busy || !items.length) return;
   const p = PLANS[plan], fps = Math.min(+$('fps').value, p.fps), k = Math.min(+$('cols').value, p.cols), coarser = $('zoom').value === '1';
-  $('go').disabled = true; dirty(); let cut = 0;
+  busy = true; result = null; $('result').hidden = true; $('tool').disabled = true; $('bar').hidden = false; msg('Wird umgewandelt …');
+  const t0 = performance.now(), fort = x => {
+    $('prog').style.width = x + '%'; $('bar').setAttribute('aria-valuenow', Math.round(x));
+    const t = (performance.now() - t0) / 1000, rest = Math.ceil(t / x * (100 - x) / 10) * 10;   // auf 10 s gerundet, sonst zappelt es
+    if (t > 3 && rest) { const m = 'Wird umgewandelt, noch etwa ' + (rest < 90 ? rest + ' Sekunden' : Math.round(rest / 60) + ' Minuten'); if ($('msg').textContent !== m) msg(m); }
+  }; fort(0);
+  let cut = 0;
   try {
-    await playerP;
-    const vs = [];
+    const lp = await playerP, vs = [];
     for (let i = 0; i < items.length; i++) {
-      const it = items[i]; it.st = 'wird gelesen …'; renderList();
-      const part = x => { $('prog').style.width = ((i + x * .9) / items.length * 100) + '%'; };
+      const it = items[i]; it.fehler = false; it.st = 'wird gelesen …'; renderStatus();
       try {
-        const g = await V2T.grab(it.file, { fps, start: it.start, maxSec: p.sec === Infinity ? 36000 : p.sec, coarser, onp: part });
-        it.st = 'wird gepackt …'; renderList(); await new Promise(r => setTimeout(r));
-        const v = V2T.encodeVideo(g.frames, g.W, g.H, g.z, fps, k, it.file.name); v.mine = true;
+        const g = await V2T.grab(it.file, { fps, start: it.start, maxSec: p.sec === Infinity ? 36000 : p.sec, coarser, onp: x => fort((i + x * .9) / items.length * 100) });
+        it.st = 'wird gepackt …'; renderStatus(); await new Promise(r => setTimeout(r));
+        const v = V2T.encodeVideo(g.frames, g.W, g.H, g.z, fps, k, it.file.name); v.mine = true; vs.push(v);
         const longer = g.total - it.start > g.dur + .3; if (longer) cut++;
-        vs.push(v); it.st = `${(g.frames.length / fps).toFixed(1).replace('.', ',')} s, ${g.W}×${g.H} Pixel, ${v.pal.length} Farben` + (longer ? `, auf ${secTxt(p.sec)} gekürzt` : '');
-      } catch (e) { it.st = 'Fehler: ' + e.message; }
-      renderList(); part(1);
+        it.st = `${num(g.frames.length / fps, 1)} s, ${g.W} × ${g.H} Pixel, ${v.pal.length} Farben` + (longer ? `, auf ${p.sec} s gekürzt` : '') + (it.start >= g.total ? `. Das Video ist nur ${num(g.total, 1)} s lang, genommen wurde das Ende` : '');
+      } catch (e) { it.fehler = true; it.st = e.message + '. Probier ein mp4.'; }
+      renderStatus(); fort((i + 1) / items.length * 100);
     }
     if (!vs.length) { msg('Kein Video ließ sich lesen. Probier ein mp4.', true); return; }
-    const lua = V2T.luaDoc(vs, PLAYER), tns = await V2T.makeTns(lua), name = ($('name').value.trim().replace(/[^\w\-äöüÄÖÜß ]/g, '') || 'videos');
-    result = { name, tns, lua, vs };
-    $('prog').style.width = '100%';
-    const big = lua.length > 3e6;
-    msg(`Fertig: ${vs.length} Video${vs.length > 1 ? 's' : ''} in ${name}.tns, ${fmtMB(tns.length)}.` + (cut && plan !== 'pro' ? ` ${cut} Video${cut > 1 ? 's wurden' : ' wurde'} gekürzt, längere Videos gibt's ab ${PLANS[ORDER[ORDER.indexOf(plan) + 1]].name}.` : ''), big);
-    $('memTxt').textContent = `Speicher am Rechner: ${fmtMB(lua.length)}` + (big ? ', sehr groß, vielleicht zu viel' : ', passt gut');
+    const lua = V2T.luaDoc(vs, lp), tns = await V2T.makeTns(lua), big = lua.length > 3e6, kaputt = items.length - vs.length;
+    result = { tns, lua, vs };
+    msg(`Fertig: ${viele(vs.length)}, ${fmtMB(tns.length)}.` + (kaputt ? ` ${viele(kaputt)} ließ sich nicht lesen.`.replace(/(\d+ Videos) ließ/, '$1 ließen') : '')
+      + (cut ? ` ${viele(cut)} gekürzt, länger geht es ab ${PLANS[ORDER[ORDER.indexOf(plan) + 1]].name}.` : ''), kaputt > 0);
+    $('memTxt').textContent = `${fmtMB(lua.length)} am Rechner` + (big ? '. Das ist sehr viel, nimm kürzere oder weniger Videos.' : ', empfohlen sind höchstens 3 MB');
     $('memI').style.width = Math.min(100, lua.length / 3e6 * 100) + '%'; $('memI').classList.toggle('full', big);
-    $('result').classList.add('on');
-    appCalc.player.set(vs); appCalc.boot();
-    $('dl').disabled = false; usbBtn();
-  } catch (e) { msg('Fehler: ' + e.message, true); }
-  finally { $('go').disabled = !items.length; }
+    $('result').hidden = false; appCalc.player.set(vs); appCalc.boot();
+  } catch (e) { msg('Umwandeln ging nicht: ' + e.message, true); }
+  finally { busy = false; $('tool').disabled = false; $('bar').hidden = true; if (result) $('dl').focus({ preventScroll: true }); }
 }
 $('go').onclick = convert;
 
-let dlCap = null;
+let dlCap = null;   // nur im Claude-Artifact vorhanden
 (async () => { try { dlCap = await window.claude?.use?.('downloads') || null; } catch { dlCap = null; } })();
 $('dl').onclick = async () => {
   if (!result) return;
-  const zip = V2T.plainZip(result.name + '.tns', result.tns), fname = result.name + '.zip';
+  const zip = V2T.plainZip(dateiname() + '.tns', result.tns), fname = dateiname() + '.zip';
   if (dlCap) {
-    try { await dlCap.save({ filename: fname, data: zip }); toast('Gespeichert. ZIP öffnen und die .tns auf den Rechner ziehen.'); }
-    catch (e) { toast(e?.code === 'declined' ? 'Speichern abgebrochen.' : 'Speichern ging nicht: ' + (e?.message || e?.code || e)); }
+    try { await dlCap.save({ filename: fname, data: zip }); toast('Heruntergeladen. ZIP öffnen und die .tns auf den Rechner ziehen.'); }
+    catch (e) { toast(e?.code === 'declined' ? 'Herunterladen abgebrochen.' : 'Herunterladen ging nicht: ' + (e?.message || e?.code || e)); }
     return;
   }
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([zip], { type: 'application/zip' })); a.download = fname; a.click();
@@ -755,39 +735,30 @@ $('dl').onclick = async () => {
 };
 
 /* ---------- Direkt per USB auf den Rechner (ab Start) ---------- */
-function usbBtn() {
-  const b = $('usb'); if (!b) return;
-  b.disabled = !result;
-  b.innerHTML = 'Direkt auf den Rechner' + (plan === 'free' ? '<span class="lock">ab Start</span>' : '');
-}
-function usbHelp(why) {
-  $('dlgT').textContent = 'Direkt senden geht hier nicht';
-  $('dlgP').textContent = why === 'browser'
-    ? 'Dein Browser kann nicht mit USB-Geräten reden. Nimm Chrome oder Edge am Computer, oder lade die Datei herunter.'
-    : 'In dieser Vorschau ist USB gesperrt. Auf der fertigen Rechenkino-Webseite in Chrome oder Edge klappt es. Bis dahin: Datei herunterladen.';
-  $('dlg').showModal();
-}
+const usbHelp = why => dialog('Hier geht der direkte Weg nicht', why === 'browser'
+  ? 'Dein Browser kann nicht mit USB-Geräten reden. Nimm Chrome oder Edge am Computer, oder lade die Datei herunter.'
+  : 'In dieser Vorschau ist USB gesperrt. Auf sebek-eng.github.io/rechenkino geht es in Chrome oder Edge. Oder lade die Datei herunter.');
 $('usb').onclick = async () => {
   if (!result) return;
-  if (plan === 'free') { toast('Direkt auf den Rechner gibt es ab dem Start-Plan für 5 €.'); location.hash = 'preise'; return; }
+  if (plan === 'free') { toast('Direkt auf den Rechner geht ab dem Start-Plan.'); jump('preise'); return; }
   const sup = NspireUSB.support();
   if (sup !== 'ok') { usbHelp(sup); return; }
-  const b = $('usb'), name = (result.name.replace(/[^A-Za-z0-9_]/g, '_').slice(0, 24) || 'videos') + '.tns';
-  b.disabled = true;
+  const b = $('usb'), name = (dateiname().replace(/[^A-Za-z0-9_]/g, '_').slice(0, 24) || 'videos') + '.tns';
+  b.disabled = $('tool').disabled = true;
   try {
-    await NspireUSB.sendFile(name, result.tns, f => { b.textContent = 'Sende … ' + Math.round(f * 100) + ' %'; }, t => { b.textContent = t; });
-    toast(`Fertig! Am Rechner: Meine Dokumente, ${name} öffnen.`);
+    await NspireUSB.sendFile(name, result.tns, f => { b.textContent = `Wird gesendet, ${Math.round(f * 100)} %`; }, t => { b.textContent = t; });
+    toast(`Gesendet. Öffne am Rechner „Meine Dokumente“ und dann ${name}.`);
   } catch (e) {
     if (e.name === 'NotFoundError') toast('Kein Rechner ausgewählt.');
     else if (e.name === 'SecurityError') usbHelp('blocked');
-    else toast('Senden ging nicht: ' + e.message + ' Kabel neu einstecken und nochmal probieren.');
-  } finally { usbBtn(); }
+    else dialog('Senden ging nicht', e.message + (/herunterladen/.test(e.message) ? '' : ' Steck das Kabel neu ein und probier es nochmal, oder lade die Datei herunter.'));
+  } finally { b.disabled = $('tool').disabled = false; b.textContent = 'Direkt auf den Rechner'; }
 };
-usbBtn();
 
-loadSamples().catch(e => { $('loading').textContent = 'Beispiele konnten nicht geladen werden: ' + e.message; });
-window.__rk = { addFiles, convert, get result() { return result; }, get plan() { return plan; }, hero, appCalc };   // Test-Hook
-renderList();
+if (TOUCH) $('dropS').textContent = 'mp4, mov, webm oder mkv, auch mehrere';
+applyPlan(); renderList();
+loadSamples().catch(e => { $('loading').textContent = `Die Beispiele ließen sich nicht laden (${e.message}). Lade die Seite neu.`; });
+window.__rk = { get result() { return result; }, get plan() { return plan; }, hero, appCalc };   // fuer test_seite.js
 }
 </script>
 </body>
